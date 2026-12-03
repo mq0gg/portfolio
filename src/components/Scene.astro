@@ -1,12 +1,15 @@
 ---
 import type { Project } from '../data/projects';
-import { formatHour } from '../lib/time';
+import { formatHour, celestial } from '../lib/time';
 import Photo from './Photo.astro';
 
 interface Props { project: Project; index: number }
 const { project: p, index } = Astro.props;
-const flip = index % 2 === 1;
-const tilt = flip ? 1.2 : -1.4;
+// Text sits on the side away from the sun or moon at this hour; the light falls on the photo.
+const body = celestial(p.hour);
+const bodyX = body ? 0.1 + 0.8 * body.s : 0.5;
+const flip = bodyX >= 0.5;
+const tilt = (flip ? 1.2 : -1.4) * (index % 2 ? 0.7 : 1);
 ---
 
 <section
