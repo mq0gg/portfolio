@@ -1,0 +1,37 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; heading?: boolean }
+const { project: p, heading = true } = Astro.props;
+---
+
+<div class="liner">
+  {heading && <p class="liner-title serif">Liner notes</p>}
+  <p class="liner-team">{p.team}. Roles I held, and the evidence:</p>
+  <dl class="liner-list">
+    {p.credits.map((c) => (
+      <div class="liner-row">
+        <dt>{c.role}</dt>
+        <dd>{c.href ? <a href={c.href} target="_blank" rel="noopener">{c.evidence}</a> : c.evidence ?? ''}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style is:global>
+  .liner { font-family: var(--sans); color: var(--night); }
+  .liner-title { margin: 0 0 4px; font-size: 22px; font-style: italic; }
+  .liner-team { margin: 0 0 14px; font-size: 13px; line-height: 1.45; color: #555b72; }
+  .liner-list { margin: 0; }
+  .liner-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(14, 20, 48, 0.12);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .liner-row dt { font-weight: 600; }
+  .liner-row dd { margin: 0; text-align: right; color: #3d4360; }
+  .liner-row a { color: #0E1430; }
+</style>

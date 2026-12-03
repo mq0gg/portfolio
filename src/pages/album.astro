@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { byHour, person } from '../data/projects';
+import { formatHour } from '../lib/time';
+---
+
+<Base title="Album: every project by Marwa Haddadi" description="Every project in one list, with roles and evidence." hour={25}>
+  <section class="album">
+    <div class="album-head on-sky">
+      <p class="hour-label"><span class="plate">After hours</span></p>
+      <h1 class="serif"><span class="plate">Album</span></h1>
+      <p class="lede"><span class="plate">Every project in one list, with the roles I held and where to see the work.</span></p>
+      <div class="actions">
+        <a class="btn btn--solid" href={person.cv}>Download CV</a>
+        <a class="btn" href={`mailto:${person.email}`}>Email me</a>
+        <a class="btn" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <ol class="list">
+      {byHour.map((p) => (
+        <li class="entry" id={`album-${p.slug}`}>
+          <div class="entry-top">
+            <p class="entry-hour">{formatHour(p.hour)}</p>
+            <h2 class="serif">{p.title}</h2>
+            {p.kind === 'developing' && <p class="badge">In development</p>}
+          </div>
+          <p class="entry-line">{p.oneLiner}</p>
+          <p class="entry-meta">{p.context}. {p.team}.</p>
+          <ul class="roles">
+            {p.credits.map((c) => (
+              <li>{c.role}{c.evidence ? <span>: {c.href ? <a href={c.href} target="_blank" rel="noopener">{c.evidence}</a> : c.evidence}</span> : null}</li>
+            ))}
+          </ul>
+          <div class="entry-links">
+            {p.world && <a class="btn btn--solid" href={`/work/${p.slug}/`}>Step inside</a>}
+            {p.live && !p.world && <a class="btn" href={`/#${p.slug}`}>See it in the day</a>}
+            {p.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .album { max-width: 980px; margin: 0 auto; padding: 120px var(--gutter) 120px; }
+  .album-head { margin-bottom: 40px; }
+  h1 { font-size: clamp(56px, 8vw, 104px); font-weight: 340; line-height: 0.95; margin: 6px 0 16px; letter-spacing: -0.02em; }
+  .lede { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); margin: 0 0 24px; max-width: 40ch; }
+  .plate { padding: 0.04em 0.22em; margin: 0 -0.22em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .entry { background: var(--frame); color: var(--night); padding: 26px 28px 24px; border-radius: 3px; }
+  .entry-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .entry-hour { margin: 0; font-family: var(--serif); font-style: italic; color: #555b72; width: 5.4em; }
+  .entry h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); font-weight: 400; line-height: 1.1; }
+  .badge { margin: 0; font-size: 13px; font-weight: 650; color: #6a3f86; background: #efe6f6; padding: 2px 10px; border-radius: 999px; }
+  .entry-line { font-family: var(--serif); font-size: 19px; line-height: 1.5; margin: 12px 0 6px; max-width: 62ch; }
+  .entry-meta { margin: 0 0 12px; font-size: 14px; color: #4c5270; }
+  .roles { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; font-weight: 600; }
+  .roles span { font-weight: 400; color: #3d4360; }
+  .entry-links { display: flex; flex-wrap: wrap; gap: 8px; --ink: var(--night); --ink-contrast: var(--frame); }
+  .entry-links .btn { min-height: 40px; font-size: 14px; }
+</style>

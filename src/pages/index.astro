@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import Scene from '../components/Scene.astro';
+import { liveScenes, person, projects } from '../data/projects';
+const later = projects.filter((p) => !p.live);
+---
+
+<Base>
+  <section id="arrival" class="arrival on-sky" data-scene data-hour="local" aria-labelledby="name">
+    <h1 id="name" class="arrival-name serif"><span class="plate">{person.name}</span></h1>
+    <p class="arrival-line"><span class="plate">{person.line}</span></p>
+    <p class="arrival-cue"><span class="plate">Scroll to start the day</span></p>
+  </section>
+
+  <section id="dawn" class="dawn on-sky" data-scene data-hour="5.5" aria-labelledby="dawn-title">
+    <p class="hour-label"><span class="plate">5:30 am</span></p>
+    <h2 id="dawn-title" class="dawn-title serif"><span class="plate">Good morning. I’m Marwa.</span></h2>
+    <p class="dawn-body">
+      <span class="plate">I’m a software engineering student at the University of Jeddah, graduating in June 2027. I work where project management meets engineering: I write the requirements, plan the work, design the screens, build the system and test it. Each photo below is one project, taken at the hour that suits it.</span>
+    </p>
+  </section>
+
+  {liveScenes.map((p, i) => <Scene project={p} index={i} />)}
+
+  <section id="sunrise" class="sunrise on-sky" data-scene data-hour="29.5" aria-labelledby="sunrise-title">
+    <p class="hour-label"><span class="plate">5:30 am, the next day</span></p>
+    <h2 id="sunrise-title" class="sunrise-title serif"><span class="plate">What’s next</span></h2>
+    <p class="sunrise-body">
+      <span class="plate">I’m looking for a role where planning the product and building it are the same job. If that sounds like your team, I’d like to hear from you.</span>
+    </p>
+    <div class="actions">
+      <a class="btn btn--solid" href={`mailto:${person.email}`}>Email me</a>
+      <a class="btn" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href={person.github} target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href={person.cv}>Download CV</a>
+    </div>
+    <p class="sunrise-more">
+      <span class="plate">More in the <a href="/album/">album</a>: {later.map((p) => p.title).join(', ')}.</span>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .arrival {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 var(--gutter) 22svh;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .arrival-name {
+    margin: 0;
+    font-size: clamp(56px, 11vw, 148px);
+    line-height: 0.95;
+    font-weight: 330;
+    letter-spacing: -0.02em;
+  }
+  .arrival-line {
+    margin: 22px 0 0;
+    max-width: 30ch;
+    font-family: var(--serif);
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.35;
+    font-weight: 380;
+  }
+  .arrival-cue { margin: 44px 0 0; font-size: 15px; font-weight: 550; }
+  .plate { padding: 0.04em 0.22em; margin: 0 -0.22em; }
+
+  .dawn, .sunrise {
+    min-height: 120svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12svh var(--gutter);
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .dawn-title, .sunrise-title {
+    margin: 6px 0 20px;
+    max-width: 18ch;
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1.02;
+    font-weight: 360;
+    letter-spacing: -0.012em;
+  }
+  .dawn-body, .sunrise-body {
+    margin: 0 0 26px;
+    max-width: var(--measure);
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.55;
+  }
+  .sunrise-more { margin: 28px 0 0; font-size: 15px; }
+
+  /* Arrival: one orchestrated moment, seen once per visit. */
+  @media (prefers-reduced-motion: no-preference) {
+    .arrival-name, .arrival-line, .arrival-cue { animation: rise 700ms var(--ease-out) both; }
+    .arrival-name { animation-delay: 120ms; }
+    .arrival-line { animation-delay: 260ms; animation-duration: 600ms; }
+    .arrival-cue { animation-name: fade; animation-delay: 1800ms; animation-duration: 400ms; }
+    :global(.site-header) { animation: fade 400ms ease 400ms both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrival-name, .arrival-line, .arrival-cue { animation: fade 200ms ease both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes fade { from { opacity: 0; } }
+</style>

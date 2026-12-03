@@ -1,0 +1,95 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { KEYS } from '../lib/time';
+import { person } from '../data/projects';
+
+interface Props {
+  title?: string;
+  description?: string;
+  sky?: boolean; // draw the sky + sea behind the page
+  hour?: number | 'local'; // fixed hour for pages without a day scroll
+  bodyClass?: string;
+}
+
+const {
+  title = `${person.name}: software engineer who plans, designs and builds`,
+  description = person.line,
+  sky = true,
+  hour = 'local',
+  bodyClass = '',
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const og = new URL('/og.png', Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0E1430" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {sky && (
+      <script is:inline define:vars={{ keys: KEYS, fixed: hour }}>
+        // Paint the right sky before first frame, so there is no flash of night at noon.
+        (function () {
+          var d = new Date();
+          var h = fixed === 'local' ? d.getHours() + d.getMinutes() / 60 : fixed % 24;
+          var hex = function (s) { var n = parseInt(s.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+          var a = keys[0], b = keys[keys.length - 1];
+          for (var i = 0; i < keys.length - 1; i++) if (h >= keys[i].h && h <= keys[i + 1].h) { a = keys[i]; b = keys[i + 1]; break; }
+          var k = (h - a.h) / (b.h - a.h || 1);
+          var m = function (x, y) { var p = hex(x), q = hex(y); return 'rgb(' + p.map(function (v, j) { return Math.round(v + (q[j] - v) * k); }).join(',') + ')'; };
+          var top = m(a.top, b.top), hor = m(a.horizon, b.horizon);
+          var el = document.documentElement;
+          el.style.background = 'linear-gradient(' + top + ' 0%, ' + hor + ' 76%, #0a1428 76%, #0a1428 100%) fixed';
+          el.dataset.startHour = String(h);
+        })();
+      </script>
+    )}
+  </head>
+  <body class={bodyClass} data-hour={String(hour)} data-sky={sky ? 'on' : 'off'}>
+    <a class="skip" href="#main">Skip to content</a>
+    {sky && <canvas id="sky" class="sky" aria-hidden="true"></canvas>}
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <div class="flash" aria-hidden="true"></div>
+    <script>
+      import { boot } from '../scripts/boot';
+      boot();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .sky {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+  .flash {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>

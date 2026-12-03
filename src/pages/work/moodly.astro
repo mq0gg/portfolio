@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import Art from '../../components/Art.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'moodly')!;
+const docs = [
+  ['Project charter', 'Why, what, who, and the risks'],
+  ['Statement of work', 'Scope, deliverables, acceptance'],
+  ['PRD', 'Every requirement traced to an objective and a test'],
+  ['WBS', 'The work, broken down'],
+  ['Backlog and roadmap', 'Ordered so the Must items fit first'],
+  ['Release plan', 'v0.1 to v1.1, each with exit criteria'],
+  ['Design document', 'Architecture, data model, quiz sequence'],
+  ['Test plan', 'Including input space partitioning for matching'],
+  ['Decision log and Definition of Done', 'Nine decisions, with their cost'],
+  ['Change log and lessons learned', 'Scope changes logged, one retro per phase'],
+];
+const method = [
+  ['Initiate', 'Wrote the charter and SOW, chose Kanban, and fixed the site to a single page.'],
+  ['Plan', 'Traced every requirement to an objective, a deliverable, a backlog item and a test. Estimated 52 hours against 33 to 44 of capacity, so I protected the Must items and ordered the cuts.'],
+  ['Design', 'Modelled the content in Strapi: quiz answers map to tags across six dimensions (mood, flavour, caffeine, temperature, time, difficulty), and matching is a weighted count of shared tags.'],
+  ['Build', 'Strapi v5 in TypeScript with PostgreSQL, all in Docker Compose; a React and Vite front end; CI running lint, type checks and tests on every push.'],
+  ['Test', 'Unit tests for the matching function, with input space partitioning so that at least 90% of answer combinations return three drinks.'],
+  ['Release', 'Five planned releases, v0.1 to v1.1, each a git tag with exit criteria, and feedback from friends to tune the quiz.'],
+];
+---
+
+<Base title="Moodly, a recipe card at 4:30 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={16.5} bodyClass="world world--moodly">
+  <article class="card">
+    <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <header class="card-head">
+      <div>
+        <p class="kicker">4:30 pm. A recipe for one whole project.</p>
+        <h1>Moodly</h1>
+        <p class="lede">{p.oneLiner}</p>
+        <dl class="facts">
+          <div><dt>Serves</dt><dd>Anyone who can’t decide what to drink</dd></div>
+          <div><dt>Prep time</dt><dd>23 August to 1 October 2026</dd></div>
+          <div><dt>Made by</dt><dd>One person, every role</dd></div>
+        </dl>
+      </div>
+      <div class="dish" style="view-transition-name: photo-moodly">
+        <Art kind="moodly" label="Moodly quiz card in lavender with tangerine, mint and turquoise stripes." />
+      </div>
+    </header>
+
+    <section class="cols">
+      <div class="ingredients">
+        <h2>Ingredients</h2>
+        <h3>For the product</h3>
+        <ul>
+          {p.stack!.map((s) => <li>{s}</li>)}
+        </ul>
+        <h3>For the project</h3>
+        <ul class="docs">
+          {docs.map(([d, n]) => <li><strong>{d}</strong><span>{n}</span></li>)}
+        </ul>
+      </div>
+      <div class="method">
+        <h2>Method</h2>
+        <ol>
+          {method.map(([s, t]) => <li><strong>{s}.</strong> {t}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Notes from the kitchen</h2>
+      <div class="note-grid">
+        <div class="note">
+          <p class="note-id">ADR-006</p>
+          <p>Visitors can suggest recipes and leave comments without logging in, but they can never publish. Their status is forced on the server, a honeypot and rate limit stop spam, and I approve each comment.</p>
+        </div>
+        <div class="note">
+          <p class="note-id">ADR-004</p>
+          <p>Recipes from the external API are imported into Strapi instead of fetched live, so an outage or rate limit can never break the quiz.</p>
+        </div>
+        <div class="note">
+          <p class="note-id">ADR-007</p>
+          <p>Matching is a weighted tag count with fixed tie-breaks. Simple, explainable, deterministic, and testable, so every result can say why it matched.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="plates">
+      <h2>On the pass</h2>
+      <figure><img src="/img/moodly/architecture.webp" alt="Moodly architecture: React single-page app, Strapi API, PostgreSQL, GitHub Actions CI/CD." width="1600" height="960" loading="lazy" /><figcaption>Architecture</figcaption></figure>
+      <figure><img src="/img/moodly/data-model.webp" alt="Moodly data model: recipes, tags, questions, answers, suggestions and comments." width="1600" height="980" loading="lazy" /><figcaption>Data model</figcaption></figure>
+      <figure><img src="/img/moodly/quiz-sequence.webp" alt="Sequence diagram of the SipSense quiz matching flow." width="1600" height="1013" loading="lazy" /><figcaption>Quiz sequence</figcaption></figure>
+    </section>
+
+    <section class="foot" id="credits">
+      <div class="credits-card"><LinerNotes project={p} /></div>
+      <div class="cta">
+        <a class="btn btn--solid" href="https://github.com/mq0gg/moodly" target="_blank" rel="noopener">Source code</a>
+        <a class="btn" href="/#moodly">Back to the day</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  html:has(.world--moodly) {
+    background: #F7C77A;
+    --ink: #26215C;
+    --ink-contrast: #FFFFFF;
+    --plate-bg: transparent;
+  }
+  .world--moodly { background: linear-gradient(#E7835A, #F7C77A 40%, #F7C77A); color: #26215C; min-height: 100svh; }
+</style>
+
+<style>
+  .card {
+    position: relative;
+    max-width: 1080px;
+    margin: 110px auto 120px;
+    background: #FFFDF9;
+    padding: clamp(28px, 5vw, 64px);
+    border-radius: 4px;
+    box-shadow: 0 40px 80px -40px rgba(90, 40, 20, 0.45);
+    overflow: hidden;
+  }
+  .stripes { position: absolute; top: 0; right: clamp(20px, 5vw, 60px); display: flex; gap: 8px; }
+  .stripes span { width: 14px; height: 120px; display: block; }
+  .stripes span:nth-child(1) { background: #D2C0EA; height: 150px; }
+  .stripes span:nth-child(2) { background: #83C5D5; }
+  .stripes span:nth-child(3) { background: #CBE6C7; height: 96px; }
+  .stripes span:nth-child(4) { background: #ED9651; height: 72px; }
+  .card-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 40px; align-items: end; }
+  .kicker { font-family: var(--serif); font-style: italic; font-size: 19px; margin: 0; color: #5a4d8c; }
+  h1 { font-family: var(--serif); font-weight: 380; font-size: clamp(64px, 10vw, 124px); line-height: 0.95; letter-spacing: -0.02em; margin: 6px 0 18px; }
+  .lede { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 38ch; margin: 0 0 22px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid #e6dff3; border-bottom: 1px solid #e6dff3; }
+  .facts div { padding: 12px 14px 12px 0; }
+  .facts dt { font-size: 13px; font-weight: 700; color: #6b5fa6; }
+  .facts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.35; }
+  .dish { border-radius: 4px; overflow: hidden; aspect-ratio: 1; box-shadow: 0 20px 40px -24px rgba(38, 33, 92, 0.5); }
+  h2 { font-family: var(--serif); font-weight: 420; font-size: clamp(30px, 3vw, 40px); margin: 0 0 16px; }
+  h3 { font-size: 14px; font-weight: 700; color: #6b5fa6; margin: 18px 0 8px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; padding: 48px 0 8px; }
+  .ingredients ul { list-style: none; padding: 0; margin: 0; }
+  .ingredients li { padding: 7px 0; border-bottom: 1px dashed #e2dbef; font-size: 15px; }
+  .docs li { display: grid; gap: 1px; }
+  .docs span { font-size: 13px; color: #625a8a; }
+  .method ol { margin: 0; padding-left: 1.3em; }
+  .method li { padding: 0 0 18px 6px; font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+  .method li::marker { color: #ED9651; font-family: var(--sans); font-weight: 800; }
+  .notes { padding: 40px 0 10px; border-top: 1px solid #efe9f7; }
+  .note-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .note { background: #F4EFFB; padding: 18px; border-radius: 4px; }
+  .note p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .note .note-id { font-weight: 800; color: #E6688D; margin-bottom: 6px; }
+  .plates { padding: 44px 0 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .plates h2 { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid #ece6f6; border-radius: 3px; }
+  figcaption { font-size: 13px; color: #625a8a; margin-top: 6px; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; padding-top: 44px; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 4px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 860px) {
+    .card { margin: 80px 12px; }
+    .card-head, .cols, .note-grid, .plates, .foot, .facts { grid-template-columns: 1fr; }
+    .dish { max-width: 300px; }
+  }
+</style>

@@ -1,0 +1,114 @@
+---
+import type { Project } from '../data/projects';
+import { formatHour } from '../lib/time';
+import LinerNotes from './LinerNotes.astro';
+import Art from './Art.astro';
+
+interface Props {
+  project: Project;
+  tilt?: number;
+  developed?: boolean; // render fully developed (album, worlds)
+}
+const { project: p, tilt = 0, developed = false } = Astro.props;
+const cap = p.cap ?? 1;
+---
+
+<figure
+  class="photo"
+  data-photo
+  data-cap={cap}
+  data-slug={p.slug}
+  data-developed={developed ? 'true' : 'false'}
+  style={`--tilt:${tilt}deg`}
+>
+  <div class="photo-card" data-card>
+    <div class="face front" data-front>
+      <div class="window" style={`view-transition-name: photo-${p.slug}`}>
+        {p.photo?.src ? (
+          <img src={p.photo.src} alt={p.photo.alt} width="900" height="900" loading="lazy" decoding="async" />
+        ) : (
+          <Art kind={p.photo?.art ?? 'memory'} label={p.photo?.alt ?? p.title} />
+        )}
+        <div class="murk" data-murk aria-hidden="true"></div>
+        <div class="tint" data-tint aria-hidden="true"></div>
+      </div>
+      <figcaption class="caption">
+        <span class="cap-title serif">{p.title}</span>
+        <span class="cap-stage" data-stage>{cap < 1 ? 'Still developing' : formatHour(p.hour)}</span>
+      </figcaption>
+    </div>
+    <div class="face back" data-back inert aria-hidden="true">
+      <LinerNotes project={p} />
+    </div>
+  </div>
+</figure>
+
+<style is:global>
+  .photo {
+    margin: 0;
+    width: 100%;
+    max-width: 440px;
+    perspective: 1400px;
+    transform: rotate(var(--tilt));
+  }
+  .photo-card {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 500ms var(--ease-in-out);
+  }
+  .photo.is-flipped .photo-card { transform: rotateY(180deg); }
+  .face {
+    background: var(--frame);
+    color: var(--night);
+    padding: 5.5% 5.5% 0;
+    border-radius: 2px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 40px -18px rgba(5, 8, 28, 0.45);
+  }
+  .face.back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    padding: 7%;
+    overflow: auto;
+  }
+  .window {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #1c2230;
+  }
+  .window > img,
+  .window > .art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .murk,
+  .tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .murk { background: #262c2a; opacity: 0.94; }
+  .tint { background: #8c643c; opacity: 0; mix-blend-mode: multiply; }
+  .photo[data-developed='true'] .murk,
+  .photo[data-developed='true'] .tint { opacity: 0; }
+  .caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 2px 18px;
+    min-height: 74px;
+  }
+  .cap-title { font-size: 20px; line-height: 1.2; }
+  .cap-stage { font-size: 13px; color: #555b72; }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-card { transition: none; }
+    .photo.is-flipped .photo-card { transform: none; }
+    .photo .face.back { transform: none; opacity: 0; transition: opacity 200ms ease; }
+    .photo.is-flipped .face.back { opacity: 1; }
+    .photo.is-flipped .face.front { opacity: 0; transition: opacity 200ms ease; }
+  }
+</style>

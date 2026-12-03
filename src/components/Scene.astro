@@ -1,0 +1,91 @@
+---
+import type { Project } from '../data/projects';
+import { formatHour } from '../lib/time';
+import Photo from './Photo.astro';
+
+interface Props { project: Project; index: number }
+const { project: p, index } = Astro.props;
+const flip = index % 2 === 1;
+const tilt = flip ? 1.2 : -1.4;
+---
+
+<section
+  id={p.slug}
+  class:list={['scene', `scene--${p.kind}`, { 'scene--flip': flip }]}
+  data-scene
+  data-hour={p.hour}
+  aria-labelledby={`${p.slug}-title`}
+>
+  <div class="scene-inner">
+    <div class="scene-photo">
+      <Photo project={p} tilt={tilt} />
+    </div>
+    <div class="scene-text on-sky">
+      <p class="hour-label"><span class="plate">{formatHour(p.hour)}</span></p>
+      <h2 id={`${p.slug}-title`} class="scene-title serif"><span class="plate">{p.title}</span></h2>
+      <p class="scene-line"><span class="plate">{p.oneLiner}</span></p>
+      <p class="scene-meta"><span class="plate">{p.context}. {p.team}.</span></p>
+      <div class="actions">
+        {p.world && (
+          <a class="btn btn--solid" href={`/work/${p.slug}/`} data-enter={p.slug}>Step inside</a>
+        )}
+        <button class="btn" type="button" data-flip aria-pressed="false">Credits</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .scene {
+    min-height: 128svh;
+    display: grid;
+    align-items: center;
+    padding: 12svh var(--gutter);
+  }
+  .scene-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .scene--flip .scene-photo { order: 2; justify-self: end; }
+  .scene-photo { justify-self: start; width: 100%; max-width: 440px; }
+  .scene-text { max-width: 34rem; }
+  .scene-title {
+    margin: 4px 0 14px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1;
+    font-weight: 380;
+    letter-spacing: -0.012em;
+  }
+  .scene-line {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-size: clamp(19px, 1.7vw, 22px);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .scene-meta { margin: 0 0 24px; font-size: 15px; line-height: 1.5; }
+  .scene .plate { padding: 0.06em 0.25em; margin: 0 -0.25em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 820px) {
+    .scene { min-height: auto; padding: 14svh var(--gutter) 10svh; }
+    .scene-inner { grid-template-columns: 1fr; gap: 28px; }
+    .scene--flip .scene-photo { order: 0; justify-self: start; }
+    .scene-photo { max-width: 360px; }
+    /* On phones the text scrolls across the sea: give it a paper caption card. */
+    .scene-text {
+      background: color-mix(in srgb, var(--frame) 94%, transparent);
+      color: var(--night);
+      text-shadow: none;
+      padding: 22px 20px 24px;
+      border-radius: 4px;
+      --ink: var(--night);
+      --ink-contrast: var(--frame);
+      --plate-bg: transparent;
+    }
+  }
+</style>

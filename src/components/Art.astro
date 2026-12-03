@@ -1,0 +1,75 @@
+---
+// Code-built windows for projects without a screenshot yet.
+interface Props { kind: 'moodly' | 'memory' | 'planner'; label: string }
+const { kind, label } = Astro.props;
+const planner = [
+  ['9:00', 'Pre-initiation'],
+  ['10:30', 'Stakeholder meetings'],
+  ['12:00', 'Business requirements'],
+  ['1:30', 'Charter and SOW'],
+  ['3:00', 'Strapi backend on Azure'],
+  ['5:00', 'Handoff'],
+];
+---
+
+{kind === 'moodly' && (
+  <svg class="art" viewBox="0 0 300 300" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="300" fill="#D2C0EA" />
+    <rect x="246" y="0" width="12" height="150" fill="#83C5D5" />
+    <rect x="264" y="0" width="12" height="120" fill="#CBE6C7" />
+    <rect x="282" y="0" width="12" height="95" fill="#ED9651" />
+    <rect x="36" y="78" width="196" height="186" rx="6" fill="#FFFFFF" />
+    <text x="56" y="116" font-family="Newsreader Variable, Georgia, serif" font-size="19" fill="#26215C">How are you feeling?</text>
+    <rect x="56" y="134" width="156" height="26" rx="13" fill="#EDE7F6" />
+    <text x="72" y="152" font-family="Hanken Grotesk Variable, sans-serif" font-size="12" fill="#3C3489">Calm and slow</text>
+    <rect x="56" y="168" width="156" height="26" rx="13" fill="#E6688D" />
+    <text x="72" y="186" font-family="Hanken Grotesk Variable, sans-serif" font-size="12" fill="#ffffff">Need a lift</text>
+    <rect x="56" y="202" width="156" height="26" rx="13" fill="#EDE7F6" />
+    <text x="72" y="220" font-family="Hanken Grotesk Variable, sans-serif" font-size="12" fill="#3C3489">Something fresh</text>
+  </svg>
+)}
+
+{kind === 'memory' && (
+  <svg class="art" viewBox="0 0 300 300" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="300" fill="#EADBC8" />
+    <rect x="28" y="56" width="70" height="80" fill="#C98F6B" />
+    <rect x="108" y="44" width="84" height="104" fill="#9DB4A0" />
+    <rect x="202" y="56" width="70" height="80" fill="#D8B26E" />
+    <rect x="28" y="160" width="70" height="80" fill="#8FA3C4" />
+    <rect x="115" y="160" width="70" height="80" fill="#C9A0B4" />
+    <rect x="202" y="160" width="70" height="80" fill="#B7C48F" />
+  </svg>
+)}
+
+{kind === 'planner' && (
+  <div class="art planner" role="img" aria-label={label}>
+    <p class="planner-head">Co-op, summer 2026</p>
+    <ol>
+      {planner.map(([t, s]) => <li><span>{t}</span>{s}</li>)}
+    </ol>
+  </div>
+)}
+
+<style is:global>
+  .art.planner {
+    background: #FBFAF6;
+    color: #1d2240;
+    padding: 9% 9% 0;
+    font-family: var(--sans);
+    background-image: repeating-linear-gradient(#FBFAF6 0 31px, #d9dde8 31px 32px);
+    background-position: 0 58px;
+  }
+  .planner-head { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-size: clamp(14px, 4.6cqw, 20px); }
+  .planner ol { list-style: none; margin: 0; padding: 0; }
+  .planner li {
+    display: grid;
+    grid-template-columns: 3.4em 1fr;
+    font-size: clamp(11px, 3.4cqw, 15px);
+    line-height: 32px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .planner li span { color: #8a5a9c; font-variant-numeric: tabular-nums; }
+  .window { container-type: inline-size; }
+</style>

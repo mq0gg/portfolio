@@ -1,0 +1,142 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'medixa')!;
+---
+
+<Base title="Medixa, a patient leaflet at 12:00 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={12} bodyClass="world world--medixa">
+  <article class="leaflet">
+    <header class="leaflet-head">
+      <p class="small">Package leaflet: information for the user</p>
+      <div class="head-row">
+        <div>
+          <h1>Medixa</h1>
+          <p class="sub">Know before you mix.</p>
+          <p class="intro">{p.oneLiner}</p>
+        </div>
+        <div class="seal" role="img" aria-label="Best Project certificate, Software Engineering Department">
+          <svg viewBox="0 0 160 160" aria-hidden="true">
+            <defs><path id="ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"></path></defs>
+            <circle cx="80" cy="80" r="74" fill="none" stroke="#C4283C" stroke-width="2"></circle>
+            <circle cx="80" cy="80" r="44" fill="none" stroke="#C4283C" stroke-width="1"></circle>
+            <text font-size="12.5" letter-spacing="2.4" fill="#C4283C" font-family="Hanken Grotesk Variable, sans-serif" font-weight="700"><textPath href="#ring">Software Engineering Department  ·  Best Project  ·</textPath></text>
+            <text x="80" y="76" text-anchor="middle" font-size="22" fill="#C4283C" font-family="Newsreader Variable, serif" font-style="italic">Best</text>
+            <text x="80" y="98" text-anchor="middle" font-size="22" fill="#C4283C" font-family="Newsreader Variable, serif" font-style="italic">Project</text>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-shot" style="view-transition-name: photo-medixa">
+        <img src="/img/medixa/hero.webp" alt="Medixa home page: a pill bottle spilling capsules beside the words Know before you mix." width="1391" height="795" />
+      </div>
+      <p class="contents"><strong>What is in this leaflet:</strong> 1. What Medixa is and what it is used for. 2. Before you use Medixa. 3. How to use Medixa. 4. How Medixa was made. 5. How Medixa is stored. 6. Contents of the pack.</p>
+    </header>
+
+    <section class="part">
+      <h2><span>1</span> What Medixa is and what it is used for</h2>
+      <p>Many people take several medicines without knowing how they interact, and some combinations are dangerous. Medixa checks medicines against each other before they are taken and explains the result in plain language: how severe it is, what it means, and what to do. It then suggests how to space the doses through the day.</p>
+    </section>
+
+    <section class="part part--two">
+      <div>
+        <h2><span>2</span> Before you use Medixa</h2>
+        <p>Medixa is for people who manage their own medicines or a family member’s, not only for doctors. It does not replace a pharmacist. That is why one is built in: you can ask a pharmacist directly, in a live chat.</p>
+        <p class="warn"><strong>Warning.</strong> A checker is only as good as the names it understands. When a medicine name cannot be matched to the drug database, it goes to an admin queue so a person can map it, rather than failing silently.</p>
+      </div>
+      <figure><img src="/img/medixa/pharmacist.webp" alt="Ask a Pharmacist page in Medixa." width="1398" height="797" loading="lazy" /><figcaption>Ask a pharmacist, real-time chat over Socket.IO.</figcaption></figure>
+    </section>
+
+    <section class="part">
+      <h2><span>3</span> How to use Medixa</h2>
+      <ol class="steps">
+        <li><figure><img src="/img/medixa/checker.webp" alt="The drug interaction checker form." width="1398" height="797" loading="lazy" /></figure><p><strong>Enter or scan your medicines.</strong> Type the names, or scan the box with the camera.</p></li>
+        <li><figure><img src="/img/medixa/results.webp" alt="Interaction results: severity, description, management and clinical significance." width="1398" height="796" loading="lazy" /></figure><p><strong>Check.</strong> Results come back with severity, a description, how to manage it, and its clinical significance.</p></li>
+        <li><figure><img src="/img/medixa/schedule.webp" alt="A suggested schedule spacing two medicines through the day." width="1395" height="800" loading="lazy" /></figure><p><strong>Stay safe.</strong> A suggested schedule spaces the doses, and reminders can arrive by email.</p></li>
+      </ol>
+    </section>
+
+    <section class="part part--two">
+      <div>
+        <h2><span>4</span> How Medixa was made</h2>
+        <p>Three of us built it over a web development course, planned on a Trello board and designed in Figma first. The scheduling logic is grounded in ten published sources on interaction severity and dose timing, from DrugBank and Medscape to clinical guidelines.</p>
+        <p>Inside: Node.js and Express, MySQL with JWT and bcrypt, Socket.IO for the chat, Nodemailer for scheduled emails, RxNorm and OpenFDA for drug data, and Three.js with GSAP for the 3D pill bottle on the home page.</p>
+      </div>
+      <figure><img src="/img/medixa/task-center.webp" alt="The admin task center with unread messages, unresolved drugs and resolved mappings." width="1397" height="800" loading="lazy" /><figcaption>Admin task center: messages and unresolved drug names.</figcaption></figure>
+    </section>
+
+    <section class="part">
+      <h2><span>5</span> How Medixa is stored</h2>
+      <p>The database is deployed and the site runs on Render. The free tier sleeps when nobody visits, so the first load can take up to a minute. Everything on this page works without waiting for it.</p>
+    </section>
+
+    <section class="part part--two" id="credits">
+      <div>
+        <h2><span>6</span> Contents of the pack and other information</h2>
+        <p>{p.context}.</p>
+        <div class="cta">
+          <a class="btn btn--solid" href="https://medixa.onrender.com/" target="_blank" rel="noopener">Visit Medixa</a>
+          <a class="btn" href="https://github.com/mukhaverse/Medixa" target="_blank" rel="noopener">Source code</a>
+          <a class="btn" href="/#medixa">Back to the day</a>
+        </div>
+      </div>
+      <div class="credits-card"><LinerNotes project={p} /></div>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  html:has(.world--medixa) {
+    background: #E9EDF5;
+    --ink: #1E1B4B;
+    --ink-contrast: #FFFFFF;
+    --plate-bg: transparent;
+  }
+  .world--medixa {
+    background-color: #E9EDF5;
+    background-image: linear-gradient(rgba(30, 27, 75, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 27, 75, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+    color: #1E1B4B;
+  }
+</style>
+
+<style>
+  .leaflet {
+    position: relative;
+    max-width: 1060px;
+    margin: 110px auto 120px;
+    background: #FFFFFF;
+    padding: clamp(28px, 5vw, 64px);
+    box-shadow: 0 2px 0 rgba(30, 27, 75, 0.06), 0 40px 80px -40px rgba(30, 27, 75, 0.35);
+    /* Fold creases, like a leaflet opened out of the box. */
+    background-image:
+      linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(30, 27, 75, 0.06) 33.33%, transparent calc(33.33% + 18px)),
+      linear-gradient(90deg, transparent calc(66.66% - 1px), rgba(30, 27, 75, 0.06) 66.66%, transparent calc(66.66% + 18px));
+  }
+  .small { margin: 0 0 18px; font-size: 13px; font-weight: 650; }
+  .head-row { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start; }
+  h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(64px, 10vw, 128px); line-height: 0.9; letter-spacing: -0.04em; margin: 0; }
+  .sub { font-family: var(--sans); font-weight: 800; font-size: clamp(22px, 2.6vw, 32px); margin: 8px 0 18px; color: #C4283C; }
+  .intro { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 40ch; margin: 0; }
+  .seal { width: clamp(110px, 14vw, 160px); transform: rotate(-9deg); }
+  .hero-shot { margin: 34px 0 24px; border: 1px solid rgba(30, 27, 75, 0.12); }
+  .hero-shot img { width: 100%; }
+  .contents { font-size: 14px; line-height: 1.55; border-top: 2px solid #1E1B4B; border-bottom: 1px solid rgba(30, 27, 75, 0.2); padding: 12px 0; margin: 0; }
+  .part { padding: 34px 0 10px; border-bottom: 1px solid rgba(30, 27, 75, 0.12); }
+  .part h2 { display: flex; gap: 14px; align-items: baseline; font-family: var(--sans); font-weight: 750; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -0.01em; margin: 0 0 14px; }
+  .part h2 span { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1E1B4B; color: #fff; font-size: 16px; flex: none; }
+  .part p { max-width: 64ch; margin: 0 0 14px; }
+  .part--two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid rgba(30, 27, 75, 0.12); }
+  figcaption { font-size: 13px; color: #4b4880; margin-top: 8px; }
+  .warn { background: #FCEBEE; border-left: 3px solid #C4283C; padding: 12px 14px; border-radius: 0; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: s; }
+  .steps li p { font-size: 15px; margin-top: 12px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; }
+  @media (max-width: 820px) {
+    .leaflet { margin: 80px 12px 80px; background-image: none; }
+    .head-row, .part--two, .steps { grid-template-columns: 1fr; }
+    .seal { width: 110px; }
+  }
+</style>

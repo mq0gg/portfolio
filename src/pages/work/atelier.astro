@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'atelier')!;
+---
+
+<Base title="Atelier, a gallery opening at 8:00 am: Marwa Haddadi" description={p.oneLiner} sky={false} hour={8} bodyClass="world world--atelier">
+  <div class="spot" aria-hidden="true" data-spot></div>
+
+  <section class="opening">
+    <div class="opening-art" style="view-transition-name: photo-atelier">
+      <img src="/img/atelier/ar.webp" alt="A phone held over a table shows a landscape painting placed in the room through augmented reality." width="900" height="1187" />
+    </div>
+    <div class="opening-text">
+      <p class="eyebrowless">8:00 am. The gallery opens.</p>
+      <h1>Atelier</h1>
+      <p class="lede">{p.oneLiner}</p>
+      <p class="label-card">
+        <span>{p.context}</span>
+        <span>{p.team}</span>
+        <span>Node.js, Express, MongoDB, AR.js and A-Frame</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn--solid" href="https://mukhaverse.github.io/Atelier/" target="_blank" rel="noopener">Visit Atelier</a>
+        <a class="btn" href="#credits">Exhibition credits</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" aria-labelledby="r0">
+    <div class="wall-text">
+      <p class="room-no">Room 1, Sprint 0</p>
+      <h2 id="r0">Artists sell where nobody can find them</h2>
+      <p>Many artists share their work through social media or small local shows. Few people see it, buyers can’t compare pieces, and asking for a custom work happens in scattered messages. We set out to put both sides in one place: clear product pages, safe checkout, wishlists, commissions, and artist profiles people can trust.</p>
+      <p>I wrote the backlog with the team: 17 functional and 9 non-functional requirements, use cases and a class diagram, then planned three sprints on Trello.</p>
+    </div>
+    <figure class="framed framed--wide">
+      <img src="/img/atelier/home.webp" alt="Atelier home page on desktop: a dark gallery of collections, from landscapes to heritage doors." width="1600" height="776" loading="lazy" />
+      <figcaption class="placard"><strong>Home, collections</strong><span>FR-2, FR-3: browse the main feed and filter it by category. Loads within five seconds (NFR-1).</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="room room--pair" aria-labelledby="r1">
+    <div class="wall-text">
+      <p class="room-no">Room 2, Sprint 1</p>
+      <h2 id="r1">Browsing that feels like a gallery walk</h2>
+      <p>The feed, the collections and the product page came first, built for phones and desktops alike, with loading skeletons so the walls are never empty while images arrive.</p>
+    </div>
+    <figure class="framed">
+      <img src="/img/atelier/products.webp" alt="A wall of paintings in Atelier’s product grid." width="1423" height="751" loading="lazy" />
+      <figcaption class="placard"><strong>Products</strong><span>Every artist’s works, filterable by availability.</span></figcaption>
+    </figure>
+    <figure class="framed framed--phone">
+      <img src="/img/atelier/collections-mobile.webp" alt="Atelier on a phone: collections with heritage doors and sculptures." width="539" height="801" loading="lazy" />
+      <figcaption class="placard"><strong>On a phone</strong><span>NFR-2: usable on mobile and desktop.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="room room--pair" aria-labelledby="r2">
+    <div class="wall-text">
+      <p class="room-no">Room 3, Sprint 2</p>
+      <h2 id="r2">Ask the artist for something new</h2>
+      <p>Accounts, wishlists and artist profiles, then commissions: a short form sends the request to the artisan, and both the buyer and the artist get an email straight away, through Nodemailer and Handlebars templates.</p>
+    </div>
+    <figure class="framed framed--phone">
+      <img src="/img/atelier/artist.webp" alt="An artist profile in Atelier with a Commission button." width="707" height="875" loading="lazy" />
+      <figcaption class="placard"><strong>Artist profile</strong><span>FR-14, FR-15: commission request with an email to both sides. Test TC007 passed.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="room room--ar" aria-labelledby="r3">
+    <div class="wall-text">
+      <p class="room-no">Room 4, Sprint 3</p>
+      <h2 id="r3">See it on your own wall first</h2>
+      <p>The hardest requirement was the last one, FR-17: let buyers see a piece in their own room. I built it with AR.js and A-Frame, with marker-based tracking that runs in the phone’s browser. No app to install.</p>
+    </div>
+    <div class="ar-stage" role="img" aria-label="A painting from the wall, and the same kind of work placed in a real room through a phone.">
+      <div class="ar-painting"><img src="/img/atelier/collection.webp" alt="" width="1600" height="774" loading="lazy" /></div>
+      <div class="ar-phone"><img src="/img/atelier/ar.webp" alt="" width="900" height="1187" loading="lazy" /></div>
+    </div>
+    <figure class="framed framed--screen">
+      <video src="/video/atelier.mp4" poster="/img/atelier/video-poster.webp" controls preload="none" playsinline width="816" height="432" aria-label="Atelier walkthrough: signing up, browsing collections, a product page and the AR preview."></video>
+      <figcaption class="placard"><strong>Walkthrough, 2 min 54 s</strong><span>Sign up, browse, open a product, place it in the room.</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="credits" class="credits" aria-labelledby="credits-title">
+    <h2 id="credits-title">Exhibition credits</h2>
+    <div class="credits-card"><LinerNotes project={p} heading={false} /></div>
+    <div class="cta">
+      <a class="btn btn--solid" href="https://mukhaverse.github.io/Atelier/" target="_blank" rel="noopener">Visit Atelier</a>
+      <a class="btn" href="https://github.com/mukhaverse/Atelier" target="_blank" rel="noopener">Source code</a>
+      <a class="btn" href="/#atelier">Back to the day</a>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  html:has(.world--atelier) {
+    background: #111111;
+    --ink: #F3F2EE;
+    --ink-contrast: #111111;
+    --plate-bg: transparent;
+  }
+  .world--atelier { background: #111111; color: #EAE7E0; }
+</style>
+
+<style>
+  .spot {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 900px;
+    height: 900px;
+    margin: -450px 0 0 -450px;
+    background: radial-gradient(closest-side, rgba(255, 236, 205, 0.09), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(50vw, 30vh);
+  }
+  section { position: relative; z-index: 1; }
+  h1, h2 { font-family: var(--serif); font-weight: 360; letter-spacing: -0.012em; color: #F3F2EE; }
+  .opening {
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    padding: 110px var(--gutter) 60px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .opening-art {
+    border: 14px solid #2a2622;
+    outline: 1px solid #3a342e;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
+    max-width: 460px;
+  }
+  .opening-art img { width: 100%; }
+  .eyebrowless { font-family: var(--serif); font-style: italic; font-size: 20px; color: #CFC8BB; margin: 0; }
+  h1 { font-size: clamp(64px, 10vw, 136px); line-height: 0.95; margin: 8px 0 22px; }
+  .lede { font-family: var(--serif); font-size: clamp(20px, 2vw, 25px); line-height: 1.45; max-width: 34ch; margin: 0 0 24px; color: #EAE7E0; }
+  .label-card {
+    display: inline-grid;
+    gap: 2px;
+    background: #F3F2EE;
+    color: #1d1d1d;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 0 0 26px;
+    max-width: 30rem;
+  }
+  .label-card span:first-child { font-weight: 650; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .room {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: center;
+    padding: 18svh var(--gutter);
+    max-width: 1240px;
+    margin: 0 auto;
+    border-top: 1px solid #242424;
+  }
+  .room--pair { grid-template-columns: minmax(0, 0.8fr) minmax(0, 0.8fr) minmax(0, 0.45fr); }
+  .room-no { font-family: var(--serif); font-style: italic; color: #B9B2A5; margin: 0 0 6px; font-size: 18px; }
+  .wall-text h2 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.05; margin: 0 0 18px; }
+  .wall-text p { margin: 0 0 14px; max-width: 46ch; color: #D8D3C9; }
+  .framed { margin: 0; }
+  .framed img, .framed video {
+    width: 100%;
+    border: 10px solid #2a2622;
+    outline: 1px solid #3a342e;
+    background: #000;
+  }
+  .framed--phone { max-width: 260px; }
+  .placard {
+    margin-top: 14px;
+    display: grid;
+    gap: 2px;
+    max-width: 30rem;
+    background: #F3F2EE;
+    color: #1d1d1d;
+    padding: 10px 12px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .room--ar { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); grid-template-areas: 'text stage' 'screen screen'; }
+  .room--ar .wall-text { grid-area: text; }
+  .ar-stage { grid-area: stage; position: relative; height: min(70svh, 560px); }
+  .framed--screen { grid-area: screen; max-width: 880px; justify-self: center; width: 100%; margin-top: 8svh; }
+  .ar-painting {
+    position: absolute;
+    left: 0;
+    top: 8%;
+    width: 52%;
+    border: 10px solid #2a2622;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  }
+  .ar-painting img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .ar-phone {
+    position: absolute;
+    right: 2%;
+    bottom: 0;
+    width: 40%;
+    border: 10px solid #2a2622;
+    outline: 1px solid #3a342e;
+    overflow: hidden;
+    box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.9);
+  }
+  /* The work lifts off the wall and lands in the phone, tied to scroll. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ar-painting {
+        animation: lift linear both;
+        animation-timeline: view();
+        animation-range: entry 20% cover 55%;
+      }
+    }
+  }
+  @keyframes lift {
+    from { transform: translate(0, 0) rotate(0deg); box-shadow: 0 10px 20px -16px rgba(0, 0, 0, 0.9); }
+    to { transform: translate(14%, -8%) rotate(-2deg); box-shadow: 0 60px 90px -30px rgba(0, 0, 0, 0.95); }
+  }
+
+  .credits { padding: 16svh var(--gutter) 20svh; max-width: 760px; margin: 0 auto; border-top: 1px solid #242424; }
+  .credits h2 { font-size: clamp(36px, 4vw, 56px); margin: 0 0 22px; }
+  .credits-card { background: #F3F2EE; padding: 22px 22px 14px; margin-bottom: 26px; }
+
+  @media (max-width: 860px) {
+    .opening, .room, .room--pair, .room--ar { grid-template-columns: 1fr; grid-template-areas: none; }
+    .room--ar .wall-text, .ar-stage, .framed--screen { grid-area: auto; }
+    .opening { padding-top: 96px; }
+    .opening-art { max-width: 340px; }
+    .ar-stage { height: 420px; }
+  }
+</style>
+
+<script>
+  // Morning light follows the pointer across the walls (pointer devices only).
+  const spot = document.querySelector<HTMLElement>('[data-spot]');
+  if (spot && matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let x = innerWidth / 2, y = innerHeight * 0.3, tx = x, ty = y, raf = 0;
+    const tick = () => {
+      x += (tx - x) * 0.12;
+      y += (ty - y) * 0.12;
+      spot.style.transform = `translate(${x}px, ${y}px)`;
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
+    };
+    addEventListener('pointermove', (e) => {
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+  }
+</script>
