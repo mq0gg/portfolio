@@ -10,6 +10,13 @@ const readings = [
   ['26%', 'want alerts'],
   ['65%', 'would be very likely to use the app'],
 ];
+const loop = [
+  'Sensors read temperature, humidity, soil and light',
+  'A microcontroller sends the readings to the cloud',
+  'The backend processes and stores them',
+  'The app shows them in real time',
+  'Fans, pumps, lights and windows switch, automatically or by hand',
+];
 ---
 
 <Base title="SeedSync, a greenhouse at 6:30 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={18.5} bodyClass="world world--seed">
@@ -54,6 +61,11 @@ const readings = [
         <div class="stage-body">
           <h2>Needs become tasks</h2>
           <p>Every interview became a need and an insight: watering without the physical effort, soil moisture and pH without touching the soil, condensation on the roof in winter, a price that fits a hobbyist and a farm alike. From those I wrote the tasks: remote monitoring of eight readings, control of six kinds of motors, automated actions, three service tiers, and many greenhouses in one place.</p>
+          <h3 class="loop-title">How it works, end to end</h3>
+          <ol class="loop">
+            {loop.map((t) => <li>{t}</li>)}
+          </ol>
+          <p class="loop-back">Then the motors change the greenhouse, the sensors read it again, and the loop starts over. With no connection, readings are saved and shown when it comes back.</p>
         </div>
       </li>
       <li class="stage stage--pic">
@@ -69,11 +81,16 @@ const readings = [
         <div class="stage-body">
           <h2>The high-fidelity prototype</h2>
           <p>Alerts come first and readings are sorted from most to least critical, so nobody has to hunt for the problem. Adding a greenhouse walks through its type, size, sun orientation, name and location, and ends on a confirmation page that catches mistakes before they’re saved.</p>
-          <div class="screens">
-            <figure><img src="/img/photos/seedsync-1.webp" alt="Adding a greenhouse in three steps: type, size and sun orientation." width="900" height="900" loading="lazy" /></figure>
-            <figure><img src="/img/photos/seedsync-2.webp" alt="SeedSync notifications: rainfall forecast, soil moisture and temperature alerts." width="900" height="900" loading="lazy" /></figure>
-            <figure><img src="/img/photos/seedsync-3.webp" alt="Sensor readings for each greenhouse." width="900" height="900" loading="lazy" /></figure>
-          </div>
+          <figure class="wide"><img src="/img/seedsync/screens.webp" alt="The home screen with sensor readings sorted by urgency, the motor controls with today’s activity, the greenhouse list, the menu and the full history." width="1206" height="564" loading="lazy" /></figure>
+          <figure class="wide"><img src="/img/seedsync/add-flow.webp" alt="Adding a greenhouse: setup starts from the greenhouse list, then asks its type, its size and which way the sun hits it." width="1206" height="552" loading="lazy" /></figure>
+        </div>
+      </li>
+      <li class="stage stage--poster">
+        <p class="stage-name">Harvest</p>
+        <div class="stage-body">
+          <h2>One page to show it</h2>
+          <p>We presented SeedSync in CCSW-225 on a single poster: what it’s for, the four readings it watches, the motors it controls, offline mode, and the loop above.</p>
+          <figure class="poster"><img src="/img/seedsync/poster.webp" alt="The SeedSync poster: the title over a greenhouse photo, what SeedSync is, the home screen on a phone, the workflow loop, and our four names." width="1018" height="1462" loading="lazy" /></figure>
         </div>
       </li>
     </ol>
@@ -156,8 +173,32 @@ const readings = [
   figure { margin: 0; }
   figure img { width: 100%; border-radius: 4px; box-shadow: 0 20px 40px -26px rgba(47, 58, 22, 0.6); }
   .stage--pic figure { max-width: 520px; }
-  .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-  .screens figure { max-width: none; }
+  .stage figure.wide { max-width: none; margin: 0 0 14px; }
+  .wide img { background: #FEFBEA; }
+  .poster { max-width: 420px; }
+  .loop-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 21px; margin: 26px 0 12px; color: #6E7F3A; }
+  .loop { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; counter-reset: step; }
+  .loop li {
+    position: relative;
+    counter-increment: step;
+    border: 2px solid #7A8F4A;
+    border-radius: 14px;
+    background: #FBF8EC;
+    padding: 12px 12px 14px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .loop li::before { content: counter(step); display: block; font-family: var(--serif); font-size: 22px; line-height: 1; color: #7A8F4A; margin-bottom: 6px; }
+  .loop li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    background: #7A8F4A;
+  }
+  .loop-back { font-size: 15px; color: #4B5728; margin-top: 14px; }
   .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
   .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 4px; max-width: 560px; }
   .cta { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -165,6 +206,7 @@ const readings = [
     .packet, .foot { grid-template-columns: 1fr; }
     .packet-art { max-width: 180px; }
     .label, .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .screens { grid-template-columns: 1fr; }
+    .loop { grid-template-columns: 1fr; gap: 14px; }
+    .loop li:not(:last-child)::after { right: auto; left: 24px; top: auto; bottom: -14px; width: 2px; height: 12px; }
   }
 </style>
