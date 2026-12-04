@@ -244,10 +244,10 @@ export const projects: Project[] = [
       { role: 'Testing', evidence: 'Prototype test with families' },
     ],
     photos: [
+      { src: '/img/photos/jeser-3.webp', alt: 'The Absher × Tuwaiq hackathon welcome banner under a cloudy sky.' },
       { src: '/img/photos/jeser-1.webp', alt: 'The hackathon countdown screen, one day and 23 hours left, with the partners’ logos.' },
       { src: '/img/photos/jeser-4.webp', alt: 'Three prototype screens: choose an instant or scheduled deposit, pick an amount, and the deposit confirmed.' },
       { src: '/img/photos/jeser-2.webp', alt: 'Participant badges held over our opening slide: Team Jeser, Absher services development track.' },
-      { src: '/img/photos/jeser-3.webp', alt: 'The Absher × Tuwaiq hackathon welcome banner under a cloudy sky.' },
     ],
     links: [],
   },
