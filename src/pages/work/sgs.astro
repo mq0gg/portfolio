@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'sgs')!;
+const day = [
+  ['8:30', 'Pre-initiation', 'I joined before the project had a charter, and sat in the first stakeholder meetings to find out what the business actually needed.'],
+  ['9:30', 'Requirements', 'I wrote the BRD: functional and non-functional requirements, stakeholders, scope boundaries and success metrics.'],
+  ['11:00', 'Planning', 'A combined project charter and SOW, with SMART objectives and a four-week milestone schedule.'],
+  ['12:30', 'UI/UX design', 'The bilingual landing page, designed in Figma section by section and reviewed with the team.'],
+  ['1:30', 'Build', 'A Strapi v5 CMS in TypeScript: Arabic and English versions of every entry through the i18n plugin, a content type for each section, and contact messages stored and emailed.'],
+  ['3:00', 'Deploy', 'I moved the database from SQLite to Azure Database for PostgreSQL and hosted Strapi on Azure.'],
+  ['4:00', 'Access', 'A content-editing role that can change text and images but cannot break the structure.'],
+  ['5:00', 'Handoff', 'A developer README for whoever continues the project, and a user manual for the content editor.'],
+];
+---
+
+<Base title="SGS co-op, the workday at 10:00 am: Marwa Haddadi" description={p.oneLiner} sky={false} hour={10} bodyClass="world world--sgs">
+  <div class="desk">
+    <header class="head">
+      <p class="kicker">10:00 am. The workday.</p>
+      <h1>SGS co-op</h1>
+      <p class="lede">{p.oneLiner}</p>
+      <p class="meta">{p.context}. Summer 2026.</p>
+    </header>
+
+    <div class="spread">
+      <article class="planner" aria-labelledby="planner-title">
+        <div class="rings" aria-hidden="true"></div>
+        <h2 id="planner-title">The co-op, as one working day</h2>
+        <ol class="day">
+          {day.map(([t, h, d]) => (
+            <li>
+              <span class="t">{t}</span>
+              <div><strong>{h}</strong><p>{d}</p></div>
+            </li>
+          ))}
+          <li class="signed">
+            <span class="t">5:30</span>
+            <div><strong>Signed off</strong><p>Certificate of completion of cooperative training, 5 October 2026.</p></div>
+          </li>
+        </ol>
+      </article>
+
+      <aside class="clips" aria-label="Photos from the co-op">
+        <figure class="clip clip--a"><img src="/img/photos/sgs-1.webp" alt="My SGS staff badge, Information Technology, with a Code On sticker." width="900" height="900" loading="lazy" /><figcaption>Badge, first week</figcaption></figure>
+        <figure class="clip clip--b"><img src="/img/photos/sgs-2.webp" alt="My desk at SGS: the landing page design open in Figma on a laptop and a large screen." width="900" height="900" loading="lazy" /><figcaption>Design review at my desk</figcaption></figure>
+        <figure class="clip clip--c" style="view-transition-name: photo-sgs"><img src="/img/photos/sgs-3.webp" alt="Certificate of completion of cooperative training from Saudi Ground Services." width="900" height="900" loading="lazy" /><figcaption>Certificate of completion</figcaption></figure>
+      </aside>
+    </div>
+
+    <section class="foot" id="credits">
+      <div class="credits-card"><LinerNotes project={p} /></div>
+      <div class="cta"><a class="btn btn--solid" href="/#sgs">Back to the day</a><a class="btn" href="/album/">Album</a></div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  html:has(.world--sgs) { background: #EEF3F7; --ink: #12324A; --ink-contrast: #FFFFFF; --plate-bg: transparent; }
+  .world--sgs { background: linear-gradient(#CFE2F2, #EEF3F7 420px); color: #12324A; }
+</style>
+
+<style>
+  .desk { max-width: 1180px; margin: 0 auto; padding: 112px var(--gutter) 110px; }
+  .kicker { font-family: var(--serif); font-style: italic; font-size: 20px; margin: 0; color: #3E6A55; }
+  h1 { font-family: var(--serif); font-weight: 360; font-size: clamp(60px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.02em; margin: 6px 0 18px; width: fit-content; }
+  .lede { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 46ch; margin: 0 0 8px; }
+  .meta { margin: 0 0 40px; font-size: 15px; color: #45627a; }
+  .spread { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .planner {
+    position: relative;
+    background: #FFFFFF;
+    padding: 34px 34px 22px 64px;
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -36px rgba(18, 50, 74, 0.5);
+    background-image: repeating-linear-gradient(#FFFFFF 0 43px, #E3ECF3 43px 44px);
+    background-position: 0 92px;
+  }
+  .rings {
+    position: absolute;
+    left: 18px;
+    top: 24px;
+    bottom: 24px;
+    width: 18px;
+    background: radial-gradient(circle at 9px 9px, #EEF3F7 5px, #9FB4C4 6px, transparent 7px) 0 0 / 18px 44px repeat-y;
+  }
+  .planner h2 { font-family: var(--serif); font-weight: 420; font-style: italic; font-size: clamp(24px, 2.4vw, 30px); margin: 0 0 18px; }
+  .day { list-style: none; margin: 0; padding: 0; }
+  .day li { display: grid; grid-template-columns: 4.2em minmax(0, 1fr); gap: 16px; padding: 10px 0 12px; border-bottom: 1px solid #E3ECF3; }
+  .t { font-family: var(--serif); font-style: italic; color: #3E6A55; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .day strong { font-size: 16px; }
+  .day p { margin: 2px 0 0; font-size: 15px; line-height: 1.55; color: #2c4a60; max-width: 60ch; }
+  .signed strong { color: #2F6B2F; }
+  .clips { display: grid; gap: 22px; padding-top: 10px; }
+  .clip { margin: 0; background: #FBFAF7; padding: 10px 10px 34px; box-shadow: 0 16px 30px -18px rgba(18, 50, 74, 0.55); position: relative; }
+  .clip::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    width: 16px;
+    height: 34px;
+    margin-left: -8px;
+    border: 2px solid #8a9aa8;
+    border-radius: 8px;
+  }
+  .clip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .clip figcaption { position: absolute; left: 12px; bottom: 9px; font-family: var(--serif); font-style: italic; font-size: 14px; color: #3a4a58; }
+  .clip--a { transform: rotate(-2deg); }
+  .clip--b { transform: rotate(1.6deg); }
+  .clip--c { transform: rotate(-1deg); }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; margin-top: 56px; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 4px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 860px) {
+    .spread, .foot { grid-template-columns: 1fr; }
+    .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .clip figcaption { display: none; }
+    .clip { padding-bottom: 12px; }
+    .planner { padding-left: 52px; }
+  }
+</style>

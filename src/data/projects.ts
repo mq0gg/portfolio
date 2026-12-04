@@ -48,13 +48,13 @@ export const projects: Project[] = [
     credits: [
       { role: 'Project management', evidence: 'Sprint plans' },
       { role: 'Requirements', evidence: 'Backlog and use cases' },
-      { role: 'Design', evidence: 'Figma' },
+      { role: 'UI/UX design', evidence: 'Figma' },
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mukhaverse/Atelier' },
       { role: 'Testing', evidence: 'Test cases per sprint' },
     ],
     photos: [
-      { src: '/img/photos/atelier-1.webp', alt: 'A phone held over a table shows a painting placed in the room through augmented reality.' },
       { src: '/img/photos/atelier-2.webp', alt: 'Atelier splash screen: Where passion becomes possession.' },
+      { src: '/img/photos/atelier-1.webp', alt: 'Atelier in augmented reality: a landscape painting placed on a real wall, seen through a tablet browser.' },
       { src: '/img/photos/atelier-3.webp', alt: 'Atelier home page on desktop: a dark gallery of collections.' },
       { src: '/img/photos/atelier-4.webp', alt: 'A product page on a phone with the button Show the product in your reality.' },
     ],
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     done: 'Completed',
     kind: 'experience',
     live: true,
-    world: false,
+    world: true,
     oneLiner:
       'On a real client project I worked from pre-initiation to handoff: stakeholder meetings, the BRD, the project charter and SOW, a Strapi CMS backend on Azure PostgreSQL, and the handoff documentation.',
     context: 'Software engineering and project management trainee, SGS IT Business Solutions',
@@ -79,13 +79,14 @@ export const projects: Project[] = [
     credits: [
       { role: 'Project management', evidence: 'Charter and SOW' },
       { role: 'Requirements', evidence: 'BRD' },
+      { role: 'UI/UX design', evidence: 'Figma' },
       { role: 'Engineering', evidence: 'Strapi CMS on Azure' },
       { role: 'Handoff', evidence: 'Developer README and user manual' },
     ],
     photos: [
+      { src: '/img/photos/sgs-3.webp', alt: 'Certificate of completion of cooperative training from Saudi Ground Services, 5 October 2026.' },
       { src: '/img/photos/sgs-1.webp', alt: 'My SGS staff badge, Information Technology, with a Code On sticker.' },
       { src: '/img/photos/sgs-2.webp', alt: 'My desk at SGS: the landing page design open in Figma on a laptop and a large screen.' },
-      { src: '/img/photos/sgs-3.webp', alt: 'Certificate of completion of cooperative training from Saudi Ground Services, 5 October 2026.' },
       { art: 'planner', alt: 'A day planner of the co-op project, from pre-initiation to handoff.' },
     ],
     links: [],
@@ -106,7 +107,7 @@ export const projects: Project[] = [
     credits: [
       { role: 'Project management', evidence: 'Trello board' },
       { role: 'Requirements', evidence: 'Feature specs' },
-      { role: 'Design', evidence: 'Figma' },
+      { role: 'UI/UX design', evidence: 'Figma' },
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mukhaverse/Medixa' },
       { role: 'Testing', evidence: 'HTML validation, responsive checks' },
     ],
@@ -137,7 +138,7 @@ export const projects: Project[] = [
     credits: [
       { role: 'Project management', evidence: 'Charter, SOW, WBS, release plan' },
       { role: 'Requirements', evidence: 'PRD' },
-      { role: 'Design', evidence: 'Design document' },
+      { role: 'UI/UX design', evidence: 'Design document' },
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mq0gg/moodly' },
       { role: 'Testing', evidence: 'Test plan, unit tests' },
     ],
@@ -155,7 +156,7 @@ export const projects: Project[] = [
     hour: 18.5,
     kind: 'compact',
     live: true,
-    world: false,
+    world: true,
     oneLiner:
       'A mobile app for greenhouse owners to watch temperature, humidity, soil moisture and light in real time, and control fans, pumps and windows remotely.',
     context: 'Human-computer interaction course project',
@@ -163,11 +164,11 @@ export const projects: Project[] = [
     year: 'May 2025',
     credits: [
       { role: 'Requirements', evidence: 'Interviews and survey' },
-      { role: 'Design', evidence: 'Figma prototype', href: 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1' },
+      { role: 'UI/UX design', evidence: 'Figma prototype', href: 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1' },
     ],
     photos: [
-      { src: '/img/photos/seedsync-2.webp', alt: 'SeedSync notifications: rainfall forecast, soil moisture and temperature alerts.' },
       { src: '/img/photos/seedsync-1.webp', alt: 'Adding a greenhouse in three steps: type, size and sun orientation.' },
+      { src: '/img/photos/seedsync-2.webp', alt: 'SeedSync notifications: rainfall forecast, soil moisture and temperature alerts.' },
       { src: '/img/photos/seedsync-3.webp', alt: 'Sensor readings for each greenhouse.' },
       { src: '/img/photos/seedsync-4.webp', alt: 'Low-fidelity sketches of the add-greenhouse flow.' },
     ],
@@ -179,14 +180,15 @@ export const projects: Project[] = [
     hour: 20.5,
     kind: 'compact',
     live: true,
-    world: false,
+    world: true,
     oneLiner:
       'A four-hour GitHub workshop I designed and delivered for Tuwaiq Club’s Programming Track, built as a game: eight missions, three boss battles, and a live site the attendees deploy themselves.',
     context: 'Tuwaiq Club, University of Jeddah, 19 October 2026',
     team: 'Solo',
     year: '2026',
     credits: [
-      { role: 'Planning and content', evidence: 'Slides' },
+      { role: 'Planning and content', evidence: 'Slides and a 240-minute timeline' },
+      { role: 'UI/UX design', evidence: 'Game HUD site' },
       { role: 'Engineering', evidence: 'Workshop site', href: 'https://github.com/mq0gg/UJ_Tuwaiq_Github_Workshop' },
       { role: 'Delivery', evidence: 'Presented in person' },
     ],
@@ -205,13 +207,14 @@ export const projects: Project[] = [
     done: 'Gifted',
     kind: 'compact',
     live: true,
-    world: false,
+    world: true,
     oneLiner:
       'Four small websites made as graduation gifts, each built around one friend’s world: space, Formula 1, coffee and philosophy.',
     context: 'Personal',
     team: 'Solo',
     year: '2026',
-    credits: [{ role: 'Design and engineering', evidence: 'Four single-page sites' }],
+    credits: [{ role: 'UI/UX design', evidence: 'Four themes, one per friend' },
+      { role: 'Engineering', evidence: 'Four single-page sites' }],
     photos: [
       { src: '/img/photos/gifts-1.webp', alt: 'A space-themed gift site under a field of stars.' },
       { src: '/img/photos/gifts-2.webp', alt: 'A Formula 1 gift site in Ferrari red.' },
@@ -232,7 +235,7 @@ export const projects: Project[] = [
     context: 'Hackathon, November to December 2025',
     team: 'Team Jeser',
     year: '2025',
-    credits: [{ role: 'Project management, requirements, design, engineering, testing' }],
+    credits: [{ role: 'Project management, requirements, UI/UX design, engineering, testing' }],
     photos: [
       { art: 'bridge', alt: 'A bridge over water, for Team Jeser.' },
     ],

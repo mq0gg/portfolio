@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'gift-sites')!;
+const gifts = [
+  {
+    src: '/img/photos/gifts-1.webp',
+    alt: 'A space-themed gift site under a field of stars.',
+    theme: 'For a friend who loves space',
+    note: 'A night sky that pulls real images from NASA’s open API, with a cosmic surprise hidden behind one button.',
+    tilt: -3,
+  },
+  {
+    src: '/img/photos/gifts-2.webp',
+    alt: 'A Formula 1 gift site in Ferrari red.',
+    theme: 'For a friend who lives for Formula 1',
+    note: 'Ferrari red, a working rev counter, and chapters in Italian: Storia, Piloti, Le Rosse, Curiosità.',
+    tilt: 2.4,
+  },
+  {
+    src: '/img/photos/gifts-3.webp',
+    alt: 'A coffee gift site: For you, with love and a lot of coffee.',
+    theme: 'For a friend who speaks coffee',
+    note: 'A warm menu of drinks and beans, and a cup picked for how today feels. It later grew into Moodly.',
+    tilt: -1.6,
+    link: '/work/moodly/',
+  },
+  {
+    src: '/img/photos/gifts-4.webp',
+    alt: 'A philosophy quotes gift site: Echoes of the Wise.',
+    theme: 'For a friend who collects ideas',
+    note: 'Seven thinkers and one thought a day, worth carrying and easy to copy and share.',
+    tilt: 3,
+  },
+];
+---
+
+<Base title="Gift sites, a night table at 10:30 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={22.5} bodyClass="world world--gifts">
+  <div class="lamp" aria-hidden="true"></div>
+  <div class="table">
+    <header class="head">
+      <p class="kicker">10:30 pm. Four gifts on the table.</p>
+      <h1>Gift sites</h1>
+      <p class="lede">{p.oneLiner}</p>
+      <p class="how">Each one starts with one person: what they love, how they talk, what would make them smile. Then I design a small world around it and build it by hand. Names are hidden here; the sites were made for them.</p>
+    </header>
+
+    <ul class="spread">
+      {gifts.map((g, i) => (
+        <li class="gift" style={`--t:${g.tilt}deg`}>
+          <figure class="print" style={i === 0 ? 'view-transition-name: photo-gift-sites' : undefined}>
+            <img src={g.src} alt={g.alt} width="900" height="900" loading={i < 2 ? 'eager' : 'lazy'} />
+          </figure>
+          <div class="card">
+            <p class="theme">{g.theme}</p>
+            <p>{g.note}</p>
+            {g.link && <a href={g.link}>See Moodly</a>}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <section class="foot" id="credits">
+      <div class="credits-card"><LinerNotes project={p} /></div>
+      <div class="cta"><a class="btn btn--solid" href="/#gift-sites">Back to the day</a><a class="btn" href="/album/">Album</a></div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  html:has(.world--gifts) { background: #15100D; --ink: #F3EADF; --ink-contrast: #15100D; --plate-bg: transparent; }
+  .world--gifts { background: #15100D; color: #F3EADF; }
+</style>
+
+<style>
+  .lamp {
+    position: fixed;
+    inset: -20vh -10vw auto;
+    height: 120vh;
+    background: radial-gradient(ellipse 50% 45% at 50% 30%, rgba(255, 198, 130, 0.16), transparent 70%);
+    pointer-events: none;
+  }
+  .table { position: relative; max-width: 1160px; margin: 0 auto; padding: 112px var(--gutter) 110px; }
+  .kicker { margin: 0; font-family: var(--serif); font-style: italic; font-size: 20px; color: #D9B58C; }
+  h1 { font-family: var(--serif); font-weight: 340; font-size: clamp(60px, 9vw, 120px); line-height: 0.95; letter-spacing: -0.02em; margin: 6px 0 18px; }
+  .lede { font-family: var(--serif); font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; max-width: 44ch; margin: 0 0 12px; }
+  .how { max-width: 58ch; color: #CDBFAF; margin: 0 0 54px; }
+  .spread { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 64px); }
+  .gift { transform: rotate(var(--t)); }
+  .print { margin: 0; background: #FBFAF7; padding: 12px 12px 46px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, 0.9); }
+  .print img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .card { background: #F3EADF; color: #2B2018; padding: 14px 16px; margin: -26px 18px 0 auto; width: 82%; position: relative; box-shadow: 0 16px 28px -18px rgba(0, 0, 0, 0.8); transform: rotate(calc(var(--t) * -0.6)); }
+  .card p { margin: 0; font-size: 15px; line-height: 1.5; }
+  .card .theme { font-family: var(--serif); font-style: italic; font-size: 19px; margin-bottom: 4px; }
+  .card a { display: inline-block; margin-top: 8px; font-weight: 600; color: #2B2018; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; margin-top: 80px; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 4px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 760px) {
+    .spread, .foot { grid-template-columns: 1fr; }
+  }
+</style>

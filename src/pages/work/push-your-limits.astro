@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'push-your-limits')!;
+type Block = { type: 'lobby' | 'mission' | 'boss' | 'break' | 'bonus' | 'end'; tag: string; name: string; start: number; end: number; note?: string };
+const timeline: Block[] = [
+  { type: 'lobby', tag: 'Lobby', name: 'Welcome to GitHub Lab', start: 0, end: 10, note: 'Meet, form teams' },
+  { type: 'mission', tag: 'Mission 1', name: 'Enter GitHub', start: 10, end: 25, note: 'Git versus GitHub, a repository tour' },
+  { type: 'mission', tag: 'Mission 2', name: 'Build your repository', start: 25, end: 50, note: 'README, .gitignore, .env, branches, commits' },
+  { type: 'boss', tag: 'Boss battle 1', name: 'GitHub speed challenge', start: 50, end: 57, note: 'Solo: your first repository in five minutes' },
+  { type: 'mission', tag: 'Mission 3', name: 'Control your code', start: 57, end: 75, note: 'Clone, fork, and the difference' },
+  { type: 'break', tag: 'Break', name: 'Saving progress', start: 75, end: 85 },
+  { type: 'mission', tag: 'Mission 4', name: 'Collaborate', start: 85, end: 110, note: 'Branch, pull request, merge' },
+  { type: 'mission', tag: 'Mission 5', name: 'Resolve conflicts', start: 110, end: 123, note: 'Read the markers, fix calmly' },
+  { type: 'boss', tag: 'Boss battle 2', name: 'Conflict resolver', start: 123, end: 140, note: 'Teams race to fix a real conflict' },
+  { type: 'mission', tag: 'Mission 6', name: 'Don’t break the repo', start: 140, end: 155, note: 'Six rules, git revert' },
+  { type: 'break', tag: 'Break', name: 'Saving progress', start: 155, end: 165 },
+  { type: 'mission', tag: 'Mission 7', name: 'Manage the project', start: 165, end: 180, note: 'Issues, labels, GitHub Projects' },
+  { type: 'boss', tag: 'Final boss', name: 'Project management challenge', start: 180, end: 197, note: 'Teams of three turn a repo into a workspace' },
+  { type: 'mission', tag: 'Mission 8', name: 'Automate it', start: 197, end: 207, note: 'GitHub Actions runs tests on every pull request' },
+  { type: 'bonus', tag: 'Bonus level', name: 'Go live', start: 207, end: 217, note: 'Publish with GitHub Pages' },
+  { type: 'break', tag: 'Break', name: 'Counting points', start: 217, end: 232 },
+  { type: 'end', tag: 'Results', name: 'Leaderboard and questions', start: 232, end: 240 },
+];
+const site = 'https://mq0gg.github.io/UJ_Tuwaiq_Github_Workshop/';
+---
+
+<Base title="Push Your Limits, a game at 8:30 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={20.5} bodyClass="world world--pyl">
+  <div class="arena">
+    <header class="hud" style="view-transition-name: photo-push-your-limits">
+      <p class="kicker">8:30 pm. Player one: Marwa Haddadi.</p>
+      <h1>Push Your Limits</h1>
+      <p class="lede">{p.oneLiner}</p>
+      <dl class="stats">
+        <div><dt>Time</dt><dd>240 min</dd></div>
+        <div><dt>Missions</dt><dd>8</dd></div>
+        <div><dt>Boss battles</dt><dd>3</dd></div>
+        <div><dt>Bonus level</dt><dd>1</dd></div>
+      </dl>
+      <p class="where">{p.context}.</p>
+    </header>
+
+    <section class="map" aria-labelledby="map-title">
+      <h2 id="map-title">The mission map</h2>
+      <p class="map-note">The real 240-minute timeline. In the workshop repository a test fails if these blocks don’t add up to exactly 240 minutes with no gaps.</p>
+      <ol class="path">
+        {timeline.map((b) => (
+          <li class={`node node--${b.type}`} style={`--w:${(b.end - b.start) / 240}`}>
+            <span class="clock">{b.start}–{b.end} min</span>
+            <span class="tag">{b.tag}</span>
+            <strong>{b.name}</strong>
+            {b.note && <span class="note">{b.note}</span>}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="saves" aria-labelledby="saves-title">
+      <h2 id="saves-title">Save points</h2>
+      <div class="save-grid">
+        <figure><img src="/img/photos/pyl-1.webp" alt="Me presenting the GitHub workshop in front of the slides." width="900" height="900" loading="lazy" /><figcaption>Level 1, live</figcaption></figure>
+        <figure><img src="/img/photos/pyl-3.webp" alt="Explaining a step to attendees during the workshop." width="900" height="900" loading="lazy" /><figcaption>Mid-mission</figcaption></figure>
+        <figure><img src="/img/photos/pyl-2.webp" alt="Receiving the certificate with club members after the workshop." width="900" height="900" loading="lazy" /><figcaption>Game over, everyone won</figcaption></figure>
+        <figure><img src="/img/photos/pyl-4.webp" alt="Tuwaiq Club certificate of appreciation for delivering the Push Your Limits workshop." width="900" height="900" loading="lazy" /><figcaption>Certificate of appreciation</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="engine" aria-labelledby="engine-title">
+      <h2 id="engine-title">The site is the workshop</h2>
+      <p>Every live demo happened in one repository, which is also the workshop’s website: a dark game HUD with a mission map, timers and copy buttons, three team arenas for the conflict battle, a leaderboard, and a GitHub Actions check on every push. At the bonus level the attendees watched it go live on GitHub Pages.</p>
+      <div class="cta">
+        <a class="btn btn--solid" href={site} target="_blank" rel="noopener">Play the site</a>
+        <a class="btn" href="https://github.com/mq0gg/UJ_Tuwaiq_Github_Workshop" target="_blank" rel="noopener">Repository</a>
+        <a class="btn" href="/#push-your-limits">Back to the day</a>
+      </div>
+    </section>
+
+    <section class="foot" id="credits"><div class="credits-card"><LinerNotes project={p} /></div></section>
+  </div>
+</Base>
+
+<style is:global>
+  html:has(.world--pyl) { background: #0E0B18; --ink: #F0EEF6; --ink-contrast: #0E0B18; --plate-bg: transparent; }
+  .world--pyl {
+    background-color: #0E0B18;
+    background-image: linear-gradient(rgba(156, 117, 255, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(156, 117, 255, 0.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #F0EEF6;
+  }
+</style>
+
+<style>
+  .arena { max-width: 1160px; margin: 0 auto; padding: 112px var(--gutter) 110px; --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
+  .hud { background: #161322; border: 1px solid #2E2A40; border-radius: 10px; padding: clamp(22px, 4vw, 40px); }
+  .kicker { margin: 0; font-family: var(--mono); font-size: 14px; color: #4EDFC3; }
+  h1 { font-family: var(--sans); font-weight: 800; font-size: clamp(52px, 8vw, 104px); line-height: 0.95; letter-spacing: -0.03em; margin: 10px 0 16px; color: #F0EEF6; }
+  .lede { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.5; max-width: 52ch; margin: 0 0 22px; color: #D9D4EA; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+  .stats div { background: #08060E; border: 1px solid #2E2A40; border-radius: 8px; padding: 12px 14px; }
+  .stats dt { font-family: var(--mono); font-size: 12px; color: #A9A4BE; }
+  .stats dd { margin: 4px 0 0; font-size: 26px; font-weight: 800; color: #C4B2FF; font-variant-numeric: tabular-nums; }
+  .where { margin: 0; font-size: 14px; color: #A9A4BE; }
+  h2 { font-family: var(--sans); font-weight: 800; letter-spacing: -0.02em; font-size: clamp(26px, 3vw, 38px); margin: 0 0 10px; }
+  .map, .saves, .engine { margin-top: 64px; }
+  .map-note { color: #A9A4BE; max-width: 62ch; margin: 0 0 22px; }
+  .path { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .node {
+    position: relative;
+    display: grid;
+    grid-template-columns: 8.5em 9em minmax(0, 1fr);
+    gap: 6px 16px;
+    align-items: baseline;
+    padding: 12px 16px 12px 20px;
+    background: #161322;
+    border: 1px solid #2E2A40;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  /* Bar length shows how much of the 240 minutes each block takes. */
+  .node::after { content: ''; position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--w) * 100% * 4); max-width: 100%; background: var(--c, #9C75FF); }
+  .node::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--c, #9C75FF); }
+  .node--boss { --c: #F0A459; }
+  .node--boss:nth-of-type(9) { --c: #4EDFC3; }
+  .node--boss:nth-of-type(13) { --c: #F85149; }
+  .node--bonus { --c: #E8C468; }
+  .node--break, .node--lobby, .node--end { --c: #736E8C; }
+  .node--break strong { color: #A9A4BE; font-weight: 500; }
+  .clock { font-family: var(--mono); font-size: 13px; color: #A9A4BE; font-variant-numeric: tabular-nums; }
+  .tag { font-family: var(--mono); font-size: 13px; color: var(--c, #C4B2FF); }
+  .node strong { font-size: 16px; }
+  .note { grid-column: 3; font-size: 14px; color: #A9A4BE; }
+  .save-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  figure { margin: 0; background: #161322; border: 1px solid #2E2A40; border-radius: 8px; padding: 8px 8px 12px; }
+  figure img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  figcaption { font-family: var(--mono); font-size: 12.5px; color: #C4B2FF; margin-top: 8px; }
+  .engine p { max-width: 64ch; color: #D9D4EA; line-height: 1.65; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .foot { margin-top: 56px; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 8px; max-width: 560px; }
+  @media (max-width: 820px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .node { grid-template-columns: 1fr; gap: 2px; }
+    .note { grid-column: auto; }
+    .save-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

@@ -1,0 +1,170 @@
+---
+import Base from '../../layouts/Base.astro';
+import LinerNotes from '../../components/LinerNotes.astro';
+import { projects } from '../../data/projects';
+const p = projects.find((x) => x.slug === 'seedsync')!;
+const figma = 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1';
+const readings = [
+  ['24%', 'already use a monitoring system'],
+  ['32%', 'want real-time readings most'],
+  ['26%', 'want alerts'],
+  ['65%', 'would be very likely to use the app'],
+];
+---
+
+<Base title="SeedSync, a greenhouse at 6:30 pm: Marwa Haddadi" description={p.oneLiner} sky={false} hour={18.5} bodyClass="world world--seed">
+  <div class="field">
+    <header class="packet">
+      <div class="packet-art" style="view-transition-name: photo-seedsync" aria-hidden="true">
+        <svg viewBox="0 0 220 260">
+          <rect width="220" height="260" fill="#E9E2C8" />
+          <path d="M110 230 C110 180 108 140 110 96" stroke="#5C6E2E" stroke-width="5" fill="none" stroke-linecap="round" />
+          <path d="M110 150 C82 140 66 118 64 96 C90 100 106 120 110 150Z" fill="#7A8F4A" />
+          <path d="M110 122 C138 112 154 90 156 70 C130 74 114 94 110 122Z" fill="#94A85E" />
+          <path d="M110 96 C100 76 102 56 110 40 C118 56 120 76 110 96Z" fill="#B5C27C" />
+          <rect x="40" y="226" width="140" height="18" rx="3" fill="#6B4F36" />
+        </svg>
+      </div>
+      <div>
+        <p class="kicker">6:30 pm. A greenhouse at dusk.</p>
+        <h1>SeedSync</h1>
+        <p class="lede">{p.oneLiner}</p>
+        <dl class="label">
+          <div><dt>Variety</dt><dd>IoT greenhouse monitor</dd></div>
+          <div><dt>Sown</dt><dd>{p.year}</dd></div>
+          <div><dt>Grown by</dt><dd>{p.team}</dd></div>
+          <div><dt>My part</dt><dd>Requirements, UI/UX design</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <ol class="growth">
+      <li class="stage">
+        <p class="stage-name">Seed</p>
+        <div class="stage-body">
+          <h2>Listen first</h2>
+          <p>Greenhouse owners fight heat, humidity and water every day, mostly by hand. We interviewed four people, from a home gardener to a farmer with three commercial greenhouses, and ran an online survey in Reddit and X communities.</p>
+          <ul class="readings">
+            {readings.map(([n, t]) => <li><span class="n">{n}</span><span>{t}</span></li>)}
+          </ul>
+        </div>
+      </li>
+      <li class="stage">
+        <p class="stage-name">Sprout</p>
+        <div class="stage-body">
+          <h2>Needs become tasks</h2>
+          <p>Every interview became a need and an insight: watering without the physical effort, soil moisture and pH without touching the soil, condensation on the roof in winter, a price that fits a hobbyist and a farm alike. From those I wrote the tasks: remote monitoring of eight readings, control of six kinds of motors, automated actions, three service tiers, and many greenhouses in one place.</p>
+        </div>
+      </li>
+      <li class="stage stage--pic">
+        <p class="stage-name">Shoot</p>
+        <div class="stage-body">
+          <h2>Sketch it on paper</h2>
+          <p>Low-fidelity flows for adding a greenhouse, reading the sensors and controlling the motors, tested against those tasks before anything had colour.</p>
+          <figure><img src="/img/photos/seedsync-4.webp" alt="Low-fidelity sketches of the add-greenhouse flow." width="900" height="900" loading="lazy" /></figure>
+        </div>
+      </li>
+      <li class="stage stage--pic">
+        <p class="stage-name">Bloom</p>
+        <div class="stage-body">
+          <h2>The high-fidelity prototype</h2>
+          <p>Alerts come first and readings are sorted from most to least critical, so nobody has to hunt for the problem. Adding a greenhouse walks through its type, size, sun orientation, name and location, and ends on a confirmation page that catches mistakes before they’re saved.</p>
+          <div class="screens">
+            <figure><img src="/img/photos/seedsync-1.webp" alt="Adding a greenhouse in three steps: type, size and sun orientation." width="900" height="900" loading="lazy" /></figure>
+            <figure><img src="/img/photos/seedsync-2.webp" alt="SeedSync notifications: rainfall forecast, soil moisture and temperature alerts." width="900" height="900" loading="lazy" /></figure>
+            <figure><img src="/img/photos/seedsync-3.webp" alt="Sensor readings for each greenhouse." width="900" height="900" loading="lazy" /></figure>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <section class="foot" id="credits">
+      <div class="credits-card"><LinerNotes project={p} /></div>
+      <div class="cta">
+        <a class="btn btn--solid" href={figma} target="_blank" rel="noopener">Open the Figma prototype</a>
+        <a class="btn" href="/#seedsync">Back to the day</a>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  html:has(.world--seed) { background: #F7F3E3; --ink: #2F3A16; --ink-contrast: #FFFFFF; --plate-bg: transparent; }
+  .world--seed { background: linear-gradient(#3B2A5C, #9C5A73 260px, #E8B48C 520px, #F7F3E3 760px); color: #2F3A16; }
+</style>
+
+<style>
+  .field { max-width: 1120px; margin: 0 auto; padding: 112px var(--gutter) 110px; }
+  .packet {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: clamp(24px, 4vw, 48px);
+    align-items: center;
+    background: #FBF8EC;
+    padding: clamp(22px, 4vw, 40px);
+    border-radius: 4px;
+    box-shadow: 0 40px 80px -40px rgba(47, 58, 22, 0.55);
+    border-top: 14px solid #7A8F4A;
+  }
+  .packet-art { border: 2px solid #5C6E2E; }
+  .packet-art svg { width: 100%; }
+  .kicker { margin: 0; font-family: var(--serif); font-style: italic; font-size: 19px; color: #6B5A2E; }
+  h1 { font-family: var(--serif); font-weight: 380; font-size: clamp(56px, 8vw, 108px); line-height: 0.95; letter-spacing: -0.02em; margin: 6px 0 14px; color: #2F3A16; }
+  .lede { font-family: var(--serif); font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; margin: 0 0 18px; max-width: 46ch; }
+  .label { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px dashed #B7AE84; }
+  .label div { padding: 10px 12px 0 0; }
+  .label dt { font-size: 12.5px; font-weight: 700; color: #6E7F3A; }
+  .label dd { margin: 2px 0 0; font-size: 14px; line-height: 1.35; }
+
+  .growth { list-style: none; margin: 64px 0 0; padding: 0 0 0 clamp(30px, 6vw, 90px); position: relative; }
+  /* The stem grows as you scroll down the page. */
+  .growth::before {
+    content: '';
+    position: absolute;
+    left: clamp(12px, 2.6vw, 36px);
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 2px;
+    background: #6E7F3A;
+    transform-origin: top;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .growth::before { animation: grow linear both; animation-timeline: view(); animation-range: entry 10% exit 60%; }
+    }
+  }
+  @keyframes grow { from { transform: scaleY(0.02); } to { transform: scaleY(1); } }
+  .stage { position: relative; padding: 0 0 56px; }
+  .stage::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * clamp(30px, 6vw, 90px) + clamp(12px, 2.6vw, 36px) - 9px);
+    top: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50% 0 50% 0;
+    background: #94A85E;
+    transform: rotate(-20deg);
+  }
+  .stage-name { margin: 0 0 4px; font-family: var(--serif); font-style: italic; color: #6E7F3A; font-size: 19px; }
+  .stage-body h2 { font-family: var(--serif); font-weight: 420; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.05; margin: 0 0 12px; }
+  .stage-body p { max-width: 62ch; margin: 0 0 16px; line-height: 1.6; }
+  .readings { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .readings li { background: #FBF8EC; border: 1px solid #DCD5B4; border-radius: 6px; padding: 14px; display: grid; gap: 4px; font-size: 14px; line-height: 1.35; }
+  .readings .n { font-family: var(--serif); font-size: 36px; line-height: 1; color: #5C6E2E; }
+  figure { margin: 0; }
+  figure img { width: 100%; border-radius: 4px; box-shadow: 0 20px 40px -26px rgba(47, 58, 22, 0.6); }
+  .stage--pic figure { max-width: 520px; }
+  .screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .screens figure { max-width: none; }
+  .foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: end; }
+  .credits-card { background: #F3F2EE; padding: 20px 20px 10px; border-radius: 4px; max-width: 560px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  @media (max-width: 820px) {
+    .packet, .foot { grid-template-columns: 1fr; }
+    .packet-art { max-width: 180px; }
+    .label, .readings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .screens { grid-template-columns: 1fr; }
+  }
+</style>
