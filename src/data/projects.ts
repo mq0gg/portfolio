@@ -34,7 +34,7 @@ export const projects: Project[] = [
       'An art marketplace where artisans show and sell their work, take commissions, and let buyers see a piece in their own room with augmented reality.',
     context: 'Course project, Software Engineering, University of Jeddah',
     team: 'Team of five, three Scrum sprints',
-    year: '',
+    year: 'December 2025',
     stack: ['Node.js', 'Express', 'MongoDB', 'AR.js', 'A-Frame', 'JWT', 'Nodemailer', 'Render'],
     credits: [
       { role: 'Project management', evidence: 'Sprint plans' },
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       'A mobile app for greenhouse owners to watch temperature, humidity, soil moisture and light in real time, and control fans, pumps and windows remotely.',
     context: 'Human-computer interaction course project',
     team: 'Team of four',
-    year: '',
+    year: 'May 2025',
     credits: [
       { role: 'Requirements', evidence: 'Interviews and survey' },
       { role: 'Design', evidence: 'Figma prototype', href: 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1' },
