@@ -35,7 +35,9 @@ const later = projects.filter((p) => !p.live);
       <a class="btn" href={person.cv}>Download CV</a>
     </div>
     <p class="sunrise-more">
-      <span class="plate">More in the <a href="/album/">album</a>: {later.map((p) => p.title).join(', ')}.</span>
+      <span class="plate">{later.length > 0
+        ? <>More in the <a href="/album/">album</a>: {later.map((p) => p.title).join(', ')}.</>
+        : <>Every project, with roles and evidence, on one page: the <a href="/album/">album</a>.</>}</span>
     </p>
   </section>
 </Base>
