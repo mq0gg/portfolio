@@ -1,6 +1,6 @@
 ---
 // Code-built windows for projects without a screenshot yet.
-interface Props { kind: 'moodly' | 'memory' | 'planner'; label: string }
+interface Props { kind: 'moodly' | 'memory' | 'planner' | 'bridge'; label: string }
 const { kind, label } = Astro.props;
 const planner = [
   ['9:00', 'Pre-initiation'],
@@ -38,6 +38,28 @@ const planner = [
     <rect x="28" y="160" width="70" height="80" fill="#8FA3C4" />
     <rect x="115" y="160" width="70" height="80" fill="#C9A0B4" />
     <rect x="202" y="160" width="70" height="80" fill="#B7C48F" />
+  </svg>
+)}
+
+{kind === 'bridge' && (
+  <svg class="art" viewBox="0 0 300 300" role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="300" fill="#13203F" />
+    <rect y="0" width="300" height="40" fill="#0E1833" />
+    <rect y="40" width="300" height="40" fill="#162447" />
+    <rect y="80" width="300" height="40" fill="#1E2E57" />
+    <rect y="120" width="300" height="40" fill="#2A3A68" />
+    <rect y="160" width="300" height="30" fill="#3B4A7A" />
+    <rect y="190" width="300" height="110" fill="#0B1530" />
+    <path d="M20 190 Q150 70 280 190" fill="none" stroke="#F3F2EE" stroke-width="5" />
+    <path d="M20 190 L280 190" stroke="#F3F2EE" stroke-width="5" />
+    {[50, 80, 110, 150, 190, 220, 250].map((x) => {
+      const t = (x - 20) / 260;
+      const y = 190 - 240 * t * (1 - t);
+      return <line x1={x} y1={y} x2={x} y2="190" stroke="#F3F2EE" stroke-width="2" />;
+    })}
+    <path d="M20 205 Q150 300 280 205" fill="none" stroke="#F3F2EE" stroke-width="3" opacity="0.28" />
+    <path d="M20 192 L280 192" stroke="#F3F2EE" stroke-width="2" opacity="0.25" />
+    <text x="150" y="262" text-anchor="middle" font-family="Newsreader Variable, Georgia, serif" font-style="italic" font-size="20" fill="#F3F2EE">Team Jeser, finalist</text>
   </svg>
 )}
 

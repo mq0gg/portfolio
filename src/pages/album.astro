@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { byHour, person } from '../data/projects';
+import { byHour, person, cover } from '../data/projects';
+import Art from '../components/Art.astro';
 import { formatHour } from '../lib/time';
 ---
 
@@ -20,6 +21,12 @@ import { formatHour } from '../lib/time';
     <ol class="list">
       {byHour.map((p) => (
         <li class="entry" id={`album-${p.slug}`}>
+          <figure class="thumb" aria-hidden="true">
+            <div class="thumb-window">
+              {cover(p).src ? <img src={cover(p).src} alt="" width="900" height="900" loading="lazy" decoding="async" /> : <Art kind={cover(p).art ?? 'memory'} label="" />}
+            </div>
+          </figure>
+          <div class="entry-body">
           <div class="entry-top">
             <p class="entry-hour">{formatHour(p.hour)}</p>
             <h2 class="serif">{p.title}</h2>
@@ -37,6 +44,7 @@ import { formatHour } from '../lib/time';
             {p.live && !p.world && <a class="btn" href={`/#${p.slug}`}>See it in the day</a>}
             {p.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
           </div>
+          </div>
         </li>
       ))}
     </ol>
@@ -51,7 +59,30 @@ import { formatHour } from '../lib/time';
   .plate { padding: 0.04em 0.22em; margin: 0 -0.22em; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .entry { background: var(--frame); color: var(--night); padding: 26px 28px 24px; border-radius: 3px; }
+  .entry {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+    background: var(--frame);
+    color: var(--night);
+    padding: 26px 28px 24px;
+    border-radius: 3px;
+  }
+  .thumb {
+    margin: 0;
+    background: #FBFAF7;
+    padding: 9px 9px 30px;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 14px 26px -16px rgba(5, 8, 28, 0.45);
+    transform: rotate(-1.6deg);
+  }
+  .entry:nth-child(even) .thumb { transform: rotate(1.4deg); }
+  .thumb-window { aspect-ratio: 1; overflow: hidden; background: #1c2230; }
+  .thumb-window :global(img), .thumb-window :global(.art) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 640px) {
+    .entry { grid-template-columns: 1fr; gap: 18px; }
+    .thumb { width: 150px; }
+  }
   .entry-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
   .entry-hour { margin: 0; font-family: var(--serif); font-style: italic; color: #555b72; width: 5.4em; }
   .entry h2 { margin: 0; font-size: clamp(28px, 3vw, 38px); font-weight: 400; line-height: 1.1; }

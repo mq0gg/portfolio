@@ -47,6 +47,7 @@ export function boot() {
   );
 
   initFlip();
+  initStacks();
 
   const scenes = Array.from(document.querySelectorAll<HTMLElement>('[data-scene]'));
   if (scenes.length < 2 || !engine) return;
@@ -99,7 +100,7 @@ function initDay(scenes: HTMLElement[], start: number, engine: SkyEngine, showHo
           const el = p.querySelector<HTMLElement>('[data-stage]');
           if (el) {
             if (cap < 1) el.textContent = d >= cap ? 'Still developing' : `Developing: ${STAGES[stage].toLowerCase()}`;
-            else el.textContent = stage === 5 ? 'Shipped' : `Developing: ${STAGES[stage].toLowerCase()}`;
+            else el.textContent = stage === 5 ? p.dataset.done || 'Shipped' : `Developing: ${STAGES[stage].toLowerCase()}`;
           }
         }
       }
@@ -152,18 +153,48 @@ function initFlip() {
     if (!photo) return;
     const front = photo.querySelector<HTMLElement>('[data-front]');
     const back = photo.querySelector<HTMLElement>('[data-back]');
-    const set = (on: boolean) => {
+    btn.addEventListener('click', () => {
+      const on = !photo.classList.contains('is-flipped');
       photo.classList.toggle('is-flipped', on);
       btn.setAttribute('aria-pressed', String(on));
       btn.textContent = on ? 'Show photo' : 'Credits';
       if (back) { back.inert = !on; back.setAttribute('aria-hidden', String(!on)); }
       if (front) { front.inert = on; front.setAttribute('aria-hidden', String(on)); }
-    };
-    btn.addEventListener('click', () => set(!photo.classList.contains('is-flipped')));
-    photo.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('a')) return;
-      set(!photo.classList.contains('is-flipped'));
     });
+  });
+}
+
+// ---- Stacks: cycle through a project's photos. ----
+function initStacks() {
+  document.querySelectorAll<HTMLElement>('[data-photo]').forEach((photo) => {
+    const shots = Array.from(photo.querySelectorAll<HTMLElement>('[data-shot]'));
+    if (shots.length < 2) return;
+    const card = photo.querySelector<HTMLElement>('[data-card]');
+    const label = photo.querySelector<HTMLElement>('[data-count-label]');
+    const btn = photo.querySelector<HTMLButtonElement>('[data-next]');
+    const title = photo.querySelector('.cap-title')?.textContent ?? 'project';
+    let i = 0;
+    const show = (n: number) => {
+      shots[i].classList.remove('is-active');
+      shots[i].setAttribute('aria-hidden', 'true');
+      i = n;
+      shots[i].classList.add('is-active');
+      shots[i].removeAttribute('aria-hidden');
+      if (label) label.textContent = `${i + 1} of ${shots.length}`;
+      btn?.setAttribute('aria-label', `Next photo of ${title}, ${((i + 1) % shots.length) + 1} of ${shots.length}`);
+    };
+    const next = () => {
+      if (photo.classList.contains('is-flipped')) return;
+      const n = (i + 1) % shots.length;
+      if (reduce || !card) return show(n);
+      card.classList.remove('is-tossing');
+      void card.offsetWidth;
+      card.classList.add('is-tossing');
+      setTimeout(() => show(n), 110);
+    };
+    card?.addEventListener('animationend', () => card.classList.remove('is-tossing'));
+    btn?.addEventListener('click', next);
+    photo.querySelector('.window')?.addEventListener('click', next);
   });
 }
 

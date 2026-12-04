@@ -4,6 +4,14 @@ export interface Credit {
   href?: string;
 }
 
+export type ArtKind = 'moodly' | 'memory' | 'planner' | 'bridge';
+
+export interface Shot {
+  src?: string; // image in /public
+  art?: ArtKind; // or a code-built window
+  alt: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -17,8 +25,9 @@ export interface Project {
   year: string;
   credits: Credit[];
   links: { label: string; href: string }[];
-  photo?: { src?: string; alt: string; art?: 'moodly' | 'memory' | 'planner' };
+  photos: Shot[];
   cap?: number; // maximum development (still-developing photos)
+  done?: string; // caption once fully developed (default: Shipped)
   stack?: string[];
 }
 
@@ -43,16 +52,22 @@ export const projects: Project[] = [
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mukhaverse/Atelier' },
       { role: 'Testing', evidence: 'Test cases per sprint' },
     ],
+    photos: [
+      { src: '/img/photos/atelier-1.webp', alt: 'A phone held over a table shows a painting placed in the room through augmented reality.' },
+      { src: '/img/photos/atelier-2.webp', alt: 'Atelier splash screen: Where passion becomes possession.' },
+      { src: '/img/photos/atelier-3.webp', alt: 'Atelier home page on desktop: a dark gallery of collections.' },
+      { src: '/img/photos/atelier-4.webp', alt: 'A product page on a phone with the button Show the product in your reality.' },
+    ],
     links: [
       { label: 'Visit Atelier', href: 'https://mukhaverse.github.io/Atelier/' },
       { label: 'Source code', href: 'https://github.com/mukhaverse/Atelier' },
     ],
-    photo: { src: '/img/photos/atelier.webp', alt: 'A phone held over a table shows a landscape painting placed in the room through augmented reality.' },
   },
   {
     slug: 'sgs',
     title: 'SGS co-op',
     hour: 10,
+    done: 'Completed',
     kind: 'experience',
     live: true,
     world: false,
@@ -67,8 +82,13 @@ export const projects: Project[] = [
       { role: 'Engineering', evidence: 'Strapi CMS on Azure' },
       { role: 'Handoff', evidence: 'Developer README and user manual' },
     ],
+    photos: [
+      { src: '/img/photos/sgs-1.webp', alt: 'My SGS staff badge, Information Technology, with a Code On sticker.' },
+      { src: '/img/photos/sgs-2.webp', alt: 'My desk at SGS: the landing page design open in Figma on a laptop and a large screen.' },
+      { src: '/img/photos/sgs-3.webp', alt: 'Certificate of completion of cooperative training from Saudi Ground Services, 5 October 2026.' },
+      { art: 'planner', alt: 'A day planner of the co-op project, from pre-initiation to handoff.' },
+    ],
     links: [],
-    photo: { alt: 'A day planner of the co-op project, from pre-initiation to handoff.', art: 'planner' },
   },
   {
     slug: 'medixa',
@@ -90,11 +110,16 @@ export const projects: Project[] = [
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mukhaverse/Medixa' },
       { role: 'Testing', evidence: 'HTML validation, responsive checks' },
     ],
+    photos: [
+      { src: '/img/photos/medixa-1.webp', alt: 'Medixa home page: a pill bottle spilling capsules beside the words Know before you mix.' },
+      { src: '/img/photos/medixa-2.webp', alt: 'Interaction results with severity, description and management.' },
+      { src: '/img/photos/medixa-3.webp', alt: 'A suggested schedule spacing two medicines through the day.' },
+      { src: '/img/photos/medixa-4.webp', alt: 'The drug interaction checker form.' },
+    ],
     links: [
       { label: 'Visit Medixa', href: 'https://medixa.onrender.com/' },
       { label: 'Source code', href: 'https://github.com/mukhaverse/Medixa' },
     ],
-    photo: { src: '/img/photos/medixa.webp', alt: 'Medixa home page: a pill bottle spilling capsules beside the words "Know before you mix".' },
   },
   {
     slug: 'moodly',
@@ -116,15 +141,20 @@ export const projects: Project[] = [
       { role: 'Engineering', evidence: 'Repository', href: 'https://github.com/mq0gg/moodly' },
       { role: 'Testing', evidence: 'Test plan, unit tests' },
     ],
+    photos: [
+      { art: 'moodly', alt: 'Moodly: a quiz card in lavender with tangerine, mint and turquoise stripes.' },
+      { src: '/img/photos/moodly-2.webp', alt: 'Moodly architecture diagram.' },
+      { src: '/img/photos/moodly-3.webp', alt: 'Moodly data model.' },
+      { src: '/img/photos/moodly-4.webp', alt: 'Sequence diagram of the quiz matching flow.' },
+    ],
     links: [{ label: 'Source code', href: 'https://github.com/mq0gg/moodly' }],
-    photo: { alt: 'Moodly: a quiz card in lavender with tangerine, mint and turquoise stripes.', art: 'moodly' },
   },
   {
     slug: 'seedsync',
     title: 'SeedSync',
     hour: 18.5,
     kind: 'compact',
-    live: false,
+    live: true,
     world: false,
     oneLiner:
       'A mobile app for greenhouse owners to watch temperature, humidity, soil moisture and light in real time, and control fans, pumps and windows remotely.',
@@ -135,6 +165,12 @@ export const projects: Project[] = [
       { role: 'Requirements', evidence: 'Interviews and survey' },
       { role: 'Design', evidence: 'Figma prototype', href: 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1' },
     ],
+    photos: [
+      { src: '/img/photos/seedsync-2.webp', alt: 'SeedSync notifications: rainfall forecast, soil moisture and temperature alerts.' },
+      { src: '/img/photos/seedsync-1.webp', alt: 'Adding a greenhouse in three steps: type, size and sun orientation.' },
+      { src: '/img/photos/seedsync-3.webp', alt: 'Sensor readings for each greenhouse.' },
+      { src: '/img/photos/seedsync-4.webp', alt: 'Low-fidelity sketches of the add-greenhouse flow.' },
+    ],
     links: [{ label: 'Figma prototype', href: 'https://www.figma.com/design/coRQ80n2HJ1Midos33r95y/SeedSync?node-id=0-1' }],
   },
   {
@@ -142,7 +178,7 @@ export const projects: Project[] = [
     title: 'Push Your Limits',
     hour: 20.5,
     kind: 'compact',
-    live: false,
+    live: true,
     world: false,
     oneLiner:
       'A four-hour GitHub workshop I designed and delivered for Tuwaiq Club’s Programming Track, built as a game: eight missions, three boss battles, and a live site the attendees deploy themselves.',
@@ -154,14 +190,21 @@ export const projects: Project[] = [
       { role: 'Engineering', evidence: 'Workshop site', href: 'https://github.com/mq0gg/UJ_Tuwaiq_Github_Workshop' },
       { role: 'Delivery', evidence: 'Presented in person' },
     ],
+    photos: [
+      { src: '/img/photos/pyl-1.webp', alt: 'Me presenting the GitHub workshop in front of the slides.' },
+      { src: '/img/photos/pyl-4.webp', alt: 'Tuwaiq Club certificate of appreciation for delivering the Push Your Limits workshop.' },
+      { src: '/img/photos/pyl-2.webp', alt: 'Receiving the certificate with club members after the workshop.' },
+      { src: '/img/photos/pyl-3.webp', alt: 'Explaining a step to attendees during the workshop.' },
+    ],
     links: [{ label: 'Workshop repository', href: 'https://github.com/mq0gg/UJ_Tuwaiq_Github_Workshop' }],
   },
   {
     slug: 'gift-sites',
     title: 'Gift sites',
     hour: 22.5,
+    done: 'Gifted',
     kind: 'compact',
-    live: false,
+    live: true,
     world: false,
     oneLiner:
       'Four small websites made as graduation gifts, each built around one friend’s world: space, Formula 1, coffee and philosophy.',
@@ -169,20 +212,30 @@ export const projects: Project[] = [
     team: 'Solo',
     year: '2026',
     credits: [{ role: 'Design and engineering', evidence: 'Four single-page sites' }],
+    photos: [
+      { src: '/img/photos/gifts-1.webp', alt: 'A space-themed gift site under a field of stars.' },
+      { src: '/img/photos/gifts-2.webp', alt: 'A Formula 1 gift site in Ferrari red.' },
+      { src: '/img/photos/gifts-3.webp', alt: 'A coffee gift site: For you, with love and a lot of coffee.' },
+      { src: '/img/photos/gifts-4.webp', alt: 'A philosophy quotes gift site: Echoes of the Wise.' },
+    ],
     links: [],
   },
   {
     slug: 'team-jeser',
     title: 'Absher × Tuwaiq hackathon',
     hour: 25,
+    done: 'Finalist',
     kind: 'compact',
-    live: false,
+    live: true,
     world: false,
     oneLiner: 'Finalist with Team Jeser, after passing the competitive rounds.',
     context: 'Hackathon, November to December 2025',
     team: 'Team Jeser',
     year: '2025',
     credits: [{ role: 'Project management, requirements, design, engineering, testing' }],
+    photos: [
+      { art: 'bridge', alt: 'A bridge over water, for Team Jeser.' },
+    ],
     links: [],
   },
   {
@@ -206,14 +259,19 @@ export const projects: Project[] = [
       { role: 'Frontend', evidence: 'Flutter' },
       { role: 'Testing', evidence: 'API tests' },
     ],
+    photos: [
+      { art: 'memory', alt: 'Memory tiles, still developing.' },
+      { src: '/img/photos/ar-2.webp', alt: 'The project colour palette: deep violet, lavender, warm peach.' },
+      { src: '/img/photos/ar-3.webp', alt: 'The project plan as a Gantt chart, from proposal to the final presentation.' },
+    ],
     links: [],
-    photo: { alt: 'Memory tiles, still developing.', art: 'memory' },
     cap: 0.6,
   },
 ];
 
 export const byHour = [...projects].sort((a, b) => a.hour - b.hour);
 export const liveScenes = byHour.filter((p) => p.live);
+export const cover = (p: Project) => p.photos[0];
 
 export const person = {
   name: 'Marwa Haddadi',

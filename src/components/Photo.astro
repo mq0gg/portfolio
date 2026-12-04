@@ -1,5 +1,5 @@
 ---
-import type { Project } from '../data/projects';
+import type { Project, Shot } from '../data/projects';
 import { formatHour } from '../lib/time';
 import LinerNotes from './LinerNotes.astro';
 import Art from './Art.astro';
@@ -7,35 +7,58 @@ import Art from './Art.astro';
 interface Props {
   project: Project;
   tilt?: number;
-  developed?: boolean; // render fully developed (album, worlds)
+  developed?: boolean; // render fully developed (album)
+  stack?: boolean; // show the pile and let visitors cycle through it
 }
-const { project: p, tilt = 0, developed = false } = Astro.props;
+const { project: p, tilt = 0, developed = false, stack = true } = Astro.props;
 const cap = p.cap ?? 1;
+const shots: Shot[] = stack ? p.photos : p.photos.slice(0, 1);
+const many = shots.length > 1;
 ---
 
 <figure
-  class="photo"
+  class:list={['photo', { 'photo--stack': many }]}
   data-photo
   data-cap={cap}
   data-slug={p.slug}
   data-developed={developed ? 'true' : 'false'}
+  data-count={shots.length}
+  data-done={p.done ?? 'Shipped'}
   style={`--tilt:${tilt}deg`}
 >
+  {many && (
+    <div class="pile" aria-hidden="true">
+      <span class="pile-frame pile-frame--a"></span>
+      {shots.length > 2 && <span class="pile-frame pile-frame--b"></span>}
+    </div>
+  )}
   <div class="photo-card" data-card>
     <div class="face front" data-front>
       <div class="window" style={`view-transition-name: photo-${p.slug}`}>
-        {p.photo?.src ? (
-          <img src={p.photo.src} alt={p.photo.alt} width="900" height="900" loading="lazy" decoding="async" />
-        ) : (
-          <Art kind={p.photo?.art ?? 'memory'} label={p.photo?.alt ?? p.title} />
-        )}
+        {shots.map((s, i) => (
+          <div class:list={['shot', { 'is-active': i === 0 }]} data-shot={i} aria-hidden={i === 0 ? undefined : 'true'}>
+            {s.src ? (
+              <img src={s.src} alt={s.alt} width="900" height="900" loading={i === 0 ? 'lazy' : 'lazy'} decoding="async" />
+            ) : (
+              <Art kind={s.art ?? 'memory'} label={s.alt} />
+            )}
+          </div>
+        ))}
         <div class="murk" data-murk aria-hidden="true"></div>
         <div class="tint" data-tint aria-hidden="true"></div>
       </div>
       <figcaption class="caption">
         <span class="cap-title serif">{p.title}</span>
-        <span class="cap-stage" data-stage>{cap < 1 ? 'Still developing' : formatHour(p.hour)}</span>
+        <span class="cap-row">
+          <span class="cap-stage" data-stage>{cap < 1 ? 'Still developing' : formatHour(p.hour)}</span>
+          {many && <span class="cap-count" data-count-label>1 of {shots.length}</span>}
+        </span>
       </figcaption>
+      {many && (
+        <button class="next" type="button" data-next aria-label={`Next photo of ${p.title}, 2 of ${shots.length}`}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+      )}
     </div>
     <div class="face back" data-back inert aria-hidden="true">
       <LinerNotes project={p} />
@@ -45,19 +68,38 @@ const cap = p.cap ?? 1;
 
 <style is:global>
   .photo {
+    position: relative;
     margin: 0;
     width: 100%;
     max-width: 440px;
     perspective: 1400px;
     transform: rotate(var(--tilt));
   }
+  .photo--stack { padding: 0 10px 10px 0; }
+  /* The rest of the pile, peeking out from behind. */
+  .pile { position: absolute; inset: 0 10px 10px 0; pointer-events: none; }
+  .pile-frame {
+    position: absolute;
+    inset: 0;
+    background: #E9E7E1;
+    border-radius: 2px;
+    box-shadow: 0 18px 30px -20px rgba(5, 8, 28, 0.5);
+  }
+  .pile-frame--a { transform: translate(8px, 7px) rotate(2.6deg); }
+  .pile-frame--b { transform: translate(-6px, 10px) rotate(-3.2deg); background: #E2E0D9; }
+
   .photo-card {
     position: relative;
     transform-style: preserve-3d;
     transition: transform 500ms var(--ease-in-out);
   }
   .photo.is-flipped .photo-card { transform: rotateY(180deg); }
+  .photo-card.is-tossing { animation: toss 260ms var(--ease-out); }
+  @keyframes toss {
+    45% { transform: translate(-16px, -6px) rotate(-2.4deg); }
+  }
   .face {
+    position: relative;
     background: var(--frame);
     color: var(--night);
     padding: 5.5% 5.5% 0;
@@ -78,9 +120,17 @@ const cap = p.cap ?? 1;
     aspect-ratio: 1;
     overflow: hidden;
     background: #1c2230;
+    cursor: pointer;
   }
-  .window > img,
-  .window > .art {
+  .shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+  .shot.is-active { opacity: 1; }
+  .shot > img,
+  .shot > .art {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -99,13 +149,35 @@ const cap = p.cap ?? 1;
     display: flex;
     flex-direction: column;
     gap: 2px;
-    padding: 14px 2px 18px;
+    padding: 14px 52px 18px 2px;
     min-height: 74px;
   }
   .cap-title { font-size: 20px; line-height: 1.2; }
-  .cap-stage { font-size: 13px; color: #555b72; }
+  .cap-row { display: flex; gap: 12px; font-size: 13px; color: #555b72; }
+  .cap-count { font-variant-numeric: tabular-nums; }
+  .next {
+    position: absolute;
+    right: 5.5%;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(14, 20, 48, 0.25);
+    background: transparent;
+    color: var(--night);
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out), background-color 140ms ease;
+  }
+  .next::before { content: ''; position: absolute; inset: -4px; }
+  .next:active { transform: scale(0.94); }
+  @media (hover: hover) and (pointer: fine) {
+    .next:hover { background: rgba(14, 20, 48, 0.07); }
+  }
   @media (prefers-reduced-motion: reduce) {
     .photo-card { transition: none; }
+    .photo-card.is-tossing { animation: none; }
     .photo.is-flipped .photo-card { transform: none; }
     .photo .face.back { transform: none; opacity: 0; transition: opacity 200ms ease; }
     .photo.is-flipped .face.back { opacity: 1; }

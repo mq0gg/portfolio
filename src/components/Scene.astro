@@ -29,9 +29,11 @@ const tilt = (flip ? 1.2 : -1.4) * (index % 2 ? 0.7 : 1);
       <p class="scene-line"><span class="plate">{p.oneLiner}</span></p>
       <p class="scene-meta"><span class="plate">{p.context}. {p.team}.</span></p>
       <div class="actions">
-        {p.world && (
+        {p.world ? (
           <a class="btn btn--solid" href={`/work/${p.slug}/`} data-enter={p.slug}>Step inside</a>
-        )}
+        ) : p.links[0] ? (
+          <a class="btn btn--solid" href={p.links[0].href} target="_blank" rel="noopener">{p.links[0].label}</a>
+        ) : null}
         <button class="btn" type="button" data-flip aria-pressed="false">Credits</button>
       </div>
     </div>
